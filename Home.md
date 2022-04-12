@@ -25,7 +25,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [ezcontact](https://github.com/D4uS1/ez-on-rails/wiki/ezcontact) - Eject the contact form to customize it
 * [ezhelpers](https://github.com/D4uS1/ez-on-rails/wiki/ezhelpers) - Eject the helper to customize them
 * [ezimprint](https://github.com/D4uS1/ez-on-rails/wiki/ezimprint) - Eject the imprint to customize it
-* [ezprivary](https://github.com/D4uS1/ez-on-rails/wiki/ezprivary) - Eject the privacy policy to customize it
+* [ezprivacy](https://github.com/D4uS1/ez-on-rails/wiki/ezprivacy) - Eject the privacy policy to customize it
 * [ezuser](https://github.com/D4uS1/ez-on-rails/wiki/ezuser) - Eject everything belonging to the user to customize its behavior
 * [ezviews](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) - Eject the views and the layout to customize them 
 * [ezwelcome](https://github.com/D4uS1/ez-on-rails/wiki/ezwelcome) - Eject the welcome page to customize it
