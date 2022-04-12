@@ -7,7 +7,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 
 # Table of contents
 ## Get started
-### [Installation]()
+* [Installation]()
 * [Quickstart]()
 
 ## Basic concepts
