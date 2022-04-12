@@ -12,7 +12,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 
 ## Basic concepts
 * [Permission system](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
-* [Render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info)
+* [Render Info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info)
 * [Partials](https://github.com/D4uS1/ez-on-rails/wiki/Partials)
 
 ## Generators
