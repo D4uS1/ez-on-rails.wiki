@@ -14,6 +14,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
 * [Render Info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info)
 * [Partials](https://github.com/D4uS1/ez-on-rails/wiki/Partials)
+* [Navigation](https://github.com/D4uS1/ez-on-rails/wiki/Navigation)
 
 ## Generators
 * [ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
