@@ -7,29 +7,29 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 
 # Table of contents
 ## Get started
-* [Installation]()
-* [Quickstart]()
+* [Installation](https://github.com/D4uS1/ez-on-rails/wiki/installation)
+* [Quickstart](https://github.com/D4uS1/ez-on-rails/wiki/quickstart)
 
 ## Basic concepts
-* [Permission system]()
-* [Render info]()
-* [Partials]()
+* [Permission system](https://github.com/D4uS1/ez-on-rails/wiki/permission_system)
+* [Render info](https://github.com/D4uS1/ez-on-rails/wiki/render_info)
+* [Partials](https://github.com/D4uS1/ez-on-rails/wiki/partials)
 
 ## Generators
-* [ezapp]() - Install ez-on-rails on a fresh rails system
-* [ezscaff]() - Generate a scaffold with everything you need to take it ez
-* [ezform]() - Generate forms without database persistent
-* [ezapi]() - Generate api endpoints for resources or standalone actions
-* [eznav]() - Automaticly build the main navigation structure
-* [ezdash]() - Generate card dashboards for resources in namespaces
-* [ezcontact]() - Eject the contact form to customize it
-* [ezhelpers]() - Eject the helper to customize them
-* [ezimprint]() - Eject the imprint to customize it
-* [ezprivary]() - Eject the privacy policy to customize it
-* [ezuser]() - Eject everything belonging to the user to customize its behavior
-* [ezviews]() - Eject the views and the layout to customize them 
-* [ezwelcome]() - Eject the welcome page to customize it
-* [ezdev]() - Generate some configuration files for development purposes
+* [ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
+* [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) - Generate a scaffold with everything you need to take it ez
+* [ezform](https://github.com/D4uS1/ez-on-rails/wiki/ezform) - Generate forms without database persistent
+* [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) - Generate api endpoints for resources or standalone actions
+* [eznav](https://github.com/D4uS1/ez-on-rails/wiki/eznav) - Automaticly build the main navigation structure
+* [ezdash](https://github.com/D4uS1/ez-on-rails/wiki/ezdash) - Generate card dashboards for resources in namespaces
+* [ezcontact](https://github.com/D4uS1/ez-on-rails/wiki/ezcontact) - Eject the contact form to customize it
+* [ezhelpers](https://github.com/D4uS1/ez-on-rails/wiki/ezhelpers) - Eject the helper to customize them
+* [ezimprint](https://github.com/D4uS1/ez-on-rails/wiki/ezimprint) - Eject the imprint to customize it
+* [ezprivary](https://github.com/D4uS1/ez-on-rails/wiki/ezprivary) - Eject the privacy policy to customize it
+* [ezuser](https://github.com/D4uS1/ez-on-rails/wiki/ezuser) - Eject everything belonging to the user to customize its behavior
+* [ezviews](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) - Eject the views and the layout to customize them 
+* [ezwelcome](https://github.com/D4uS1/ez-on-rails/wiki/ezwelcome) - Eject the welcome page to customize it
+* [ezdev](https://github.com/D4uS1/ez-on-rails/wiki/ezdev) - Generate some configuration files for development purposes
 
 
 ## Tipps and tricks
