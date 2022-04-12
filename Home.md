@@ -16,7 +16,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Partials](https://github.com/D4uS1/ez-on-rails/wiki/Partials)
 
 ## Generators
-* [Ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
+* [ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
 * [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) - Generate a scaffold with everything you need to take it ez
 * [ezform](https://github.com/D4uS1/ez-on-rails/wiki/ezform) - Generate forms without database persistent
 * [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) - Generate api endpoints for resources or standalone actions
