@@ -11,7 +11,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Quickstart](https://github.com/D4uS1/ez-on-rails/wiki/Quickstart)
 
 ## Basic concepts
-* [Permission system](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
+* [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
 * [Render Info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info)
 * [Partials](https://github.com/D4uS1/ez-on-rails/wiki/Partials)
 
