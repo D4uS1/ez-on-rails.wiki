@@ -42,3 +42,7 @@ The following steps are executed by the generator:
   * The files __app/helpers/ez_on_rails/layout_toggle_helper.rb__ and __app/helpers/ez_on_rails/layout_helper.rb__ are generated
   * This files are used to change the appearane of your application
   * Have a look at the [layout concept page](https://github.com/D4uS1/ez-on-rails/wiki/layout) to see the possible configurations
+
+8. Generate config files
+  * Copies a set of initializer files
+  * Have a look at the [configuration page](https://github.com/D4uS1/ez-on-rails/wiki/configuration) for details
