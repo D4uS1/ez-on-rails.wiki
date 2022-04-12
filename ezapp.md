@@ -1,7 +1,7 @@
 # ezapp - generator
 This generator must be called before using ez-on-rails to perform some necessary actions need by the engine.
 Note that it is recommended to call this command only on new rails systems. 
-This command was not yet tested on existing applications.
+This command was not yet tested on existing applications. It may overwrite or change existing configuration files. So be careful by using this on existing applications.
 
 ```
 rails generate ez_on_rails:ezapp My-New-Rails-Application
