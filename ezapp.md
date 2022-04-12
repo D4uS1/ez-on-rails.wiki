@@ -10,7 +10,7 @@ rails generate ez_on_rails:ezapp Name-of-my-new-Application
 
 ## The following steps are executed by the generator:
 
-### 1. Generators of dependencies are called
+### 1. Call initial generators of dependencies
 * Since this generator is expected to be called on new installations, it executes the initializing generators of needed dependencies
 * For instance the generators __devise:install__ and __active_storage:install__ are called.
 
