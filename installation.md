@@ -1,7 +1,7 @@
 We recommend to install ez-on-rails only on new rails systems.
 This gem was not yet tested on already existing systems. 
 
-1. Insert the gem to the Gemfile
+## 1. Insert the gem to the Gemfile
 ```
 gem 'ez_on_rails',
     '=0.7.3',
@@ -20,7 +20,9 @@ If you want to stay safe and get a fix version that is not anymore changed, you 
 If the gem version changes and is expected to be finished, a new version branch will be created and will not be touched anymore.
 The version branches start with "v" followed by the gems version number, e.g. "v0.7.3".
 
-2. run bundle install
+## 2. run bundle install
+And get some coffee... especially if you are at the point where sassc is installed...
 
-3. Run the ezapp generator. If you use ez-on-rails the first time you can have a look at the [quickstart](https://github.com/D4uS1/ez-on-rails/wiki/quickstart) tutorial. Otherwise you can read the details of the ezapp generator [here](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) 
+## 3. Run the ezapp generator. 
+If you use ez-on-rails the first time you can have a look at the [quickstart](https://github.com/D4uS1/ez-on-rails/wiki/quickstart) tutorial. Otherwise you can read the details of the ezapp generator [here](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) 
 
