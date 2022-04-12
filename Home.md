@@ -1,5 +1,5 @@
 # ez-on-rails
-If you don't want to read many pages of documentation, you can just check out our [quickstart]() tutorial.
+If you don't want to read many pages of documentation, you can just check out our [quickstart](https://github.com/D4uS1/ez-on-rails/wiki/quickstart) tutorial.
 
 However, we strongly recommend to read the pages in the following basic concepts category to understand whats going on under the hood.
 
