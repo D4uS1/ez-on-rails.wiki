@@ -46,3 +46,13 @@ The following steps are executed by the generator:
 8. Generate config files
   * Copies a set of initializer files
   * Have a look at the [configuration page](https://github.com/D4uS1/ez-on-rails/wiki/configuration) for details
+  * Note that this step also injects and replaces some lines in existing configuration files, e.g. the devise initializer and the environment files
+
+9. Generate routes
+  * A set of routes will be appended to the _config/routes.rb_ file.
+
+10. Configure spec helper
+  * The file __spec/rails_helper.rb__ will be changed to load the supporting files to test ez-on-rails applications
+
+11. Copy support files for testing applications
+  * Some files will be copied to the __spec/support__ directory including some helpers to test the application
