@@ -8,6 +8,8 @@ This command was not yet tested on existing applications. It may overwrite or ch
 rails generate ez_on_rails:ezapp Name-of-my-new-Application
 ```
 
+Tipp: After calling this generator you can also call [ezdev](https://github.com/D4uS1/ez-on-rails/wiki/ezdev) to get the necessary development configuration files without mess.
+
 ## The following steps are executed by the generator:
 
 ### 1. Call initial generators of dependencies
