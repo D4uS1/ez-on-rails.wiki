@@ -20,7 +20,7 @@ rails generate ez_on_rails:ezcontact
 ### 4. Copy the mailer
 * The mailer is located in __app/mailers/contact_form_mailer.rb__
 
-### 5. Copy the view
+### 5. Copy the views
 * The view showing the contact form is located in __app/views/contact_form__
 * The views showing the mails are located in __pp/views/contact_form_mailer/__
   * There are mails for the admins to get the message and mails for the user to get an confirmation that the message was send
