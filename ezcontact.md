@@ -15,7 +15,7 @@ rails generate ez_on_rails:ezcontact
 
 ### 3. Copy the helper
 * The helper holding the render info of the contact form is located in __app/helpers/contact_form_helper.rb__
-* If you are not conform with the render info, ee the [render info concept page](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) to see the configuration pssibilities
+* Have a look at the [render info concept page](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) to see the configuration pssibilities
 
 ### 4. Copy the mailer
 * The mailer is located in __app/mailers/contact_form_mailer.rb__
