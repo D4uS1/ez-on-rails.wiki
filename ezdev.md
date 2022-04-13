@@ -7,7 +7,7 @@ This includes files for CI/CD (currently only gitlab), testing or linting the ap
 rails generate ez_on_rails:ezdev My-Application-Name
 ```
 
-Tipp: We suggest to work in Docker using compose. The necessary configuration files to do so are not delivered by ezdev, because this is just a suggestion. Look at the section [## Tipp: Using Docker](#Tipp: Using Docker) to get the sggested Docker and compose files.
+Tipp: We suggest to work in Docker using compose. The necessary configuration files to do so are not delivered by ezdev, because this is just a suggestion. Look at the following section __Tipp: Using Docker__ to get the sggested Docker and compose files.
 
 ## The following steps are executed by the genrator
 ### 1. Copy configuration files
