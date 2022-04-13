@@ -19,6 +19,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 
 ## Generators
 * [ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
+* [ezdev](https://github.com/D4uS1/ez-on-rails/wiki/ezdev) - Generate some configuration files for development purposes
 * [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) - Generate a scaffold with everything you need to take it ez
 * [ezform](https://github.com/D4uS1/ez-on-rails/wiki/ezform) - Generate forms without database persistent
 * [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) - Generate api endpoints for resources or standalone actions
@@ -31,7 +32,6 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [ezuser](https://github.com/D4uS1/ez-on-rails/wiki/ezuser) - Eject everything belonging to the user to customize its behavior
 * [ezviews](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) - Eject the views and the layout to customize them 
 * [ezwelcome](https://github.com/D4uS1/ez-on-rails/wiki/ezwelcome) - Eject the welcome page to customize it
-* [ezdev](https://github.com/D4uS1/ez-on-rails/wiki/ezdev) - Generate some configuration files for development purposes
 
 
 ## Tipps and tricks
