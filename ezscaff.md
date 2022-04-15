@@ -15,7 +15,7 @@ If anything you need is not provided, feel free to open an issue or contact us a
 
 Also note that you are not limited to use ez-on-rails. The structure that is generated here provides you with the ability to use the default rails controllers, helpers, views, models etc.. Hence if anything does not work, you can also just work in rails like you are familar with. This is because ez-on-rails only uses the rails awesome engine structure that is fully customizable but convention over configuration. Everything you do in your application will overwrite the behavior of the engine.
 
-## parameters 
+## Options 
 The first parameters are the same like the default rails scaffold generator expects. Its the name of the resource, followed by the attributes and its types.
 Additionally you can type the following argument:
 * --sharable true
