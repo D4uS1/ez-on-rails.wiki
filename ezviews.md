@@ -8,3 +8,10 @@ Please also adjust the views with care, because they are displaying things depen
 ```
 rails generate ez_on_rails:ezviews
 ```
+
+## This generator executes the following steps
+### 1. Copy the layout
+* The layout files are copied to the __app/views/ez_on_rails/layouts__ directory
+
+### 2. Copy the partial views
+* The partials are copied to the directory __app/views/ez_on_rails/shared__
