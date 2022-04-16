@@ -13,6 +13,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 ## Basic concepts
 * [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
 * [Administration Area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area)
+* [API](https://github.com/D4uS1/ez-on-rails/wiki/API)
 * [Render Info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info)
 * [Partials](https://github.com/D4uS1/ez-on-rails/wiki/Partials)
 * [Navigation](https://github.com/D4uS1/ez-on-rails/wiki/Navigation)
