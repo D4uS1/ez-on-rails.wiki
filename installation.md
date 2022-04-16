@@ -26,3 +26,10 @@ The version branches start with "v" followed by the gems version number, e.g. "v
 ## 3. Run the ezapp generator. 
 If you use ez-on-rails the first time you can have a look at the [quickstart](https://github.com/D4uS1/ez-on-rails/wiki/quickstart) tutorial. Otherwise you can read the details of the ezapp generator [here](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) .
 
+## 4. Migrate and seed the database
+This will create the necessary database tables to get the [permission system](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System) to work. The seeds are provided with default access restrictions to the [adminisration area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area)
+
+```
+rails db:migrate
+rails db:seed
+```
