@@ -484,5 +484,44 @@ def render_info_article
 end
 ```
 
+## Custom field rendering
+It is possible to define custom blocks to render attributes for each target view.
+You just need to use the _render_blocks_ option. This option expects a hash having the target views as keys and the custom procs as values.
+
+The procs for all show related targets take the object as parameter. Those that can edit fields take the form object from the surrounding _form_with_ or _form_for_ helper. 
+
+The proc for the search form takes a hash as argument, having the :obj_class and :form attributes.
+
+If you dont want to define custom renderes for every view, you can just pass _:default_ to indicate that those view should render the field like the default behavior does.
+
+It is also possible to reference one renderer in another one, just pass the target views key as value.
+
+Note that if you use this _render_blocks_ option and do not define renderers for every target, those who are not defined will just not be rendered. Make use of the :default value to render the other targets.
+
+```
+def render_info_article
+  {
+    author: {
+      label: Article.human_attribute_name(:author),
+      render_blocks: {
+        index: proc { |obj| link_to 'User profile', alternative_user_profile_path },
+        show: :index,
+        model_form: :default
+      }
+    },
+    title: {
+      label: Article.human_attribute_name(:title),
+      render_blocks: {
+        index: :default
+        show: :default
+        model_form: proc { |form| form.text_field :title, class: 'form-control' },
+        search_form: proc { |data| data[:form].search_field :title_cont, class: "#{data[:obj_class].underscore}-style" }
+      }
+    },
+    ...
+  }
+end
+```
+
 # Custom renderer
 
