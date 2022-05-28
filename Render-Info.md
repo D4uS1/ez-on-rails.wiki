@@ -28,7 +28,8 @@ module ArticlesHelper
         label_method: :name
       },
       date: {
-        label: Article.human_attribute_name(:date)
+        label: Article.human_attribute_name(:date),
+        format: '%Y-%m-%d'
       },
       published: {
         label: Article.human_attribute_name(:published)
@@ -114,12 +115,11 @@ Attributes can be hidden in any view. Just pass an array with the views names wh
 
 ```
 def render_info_article
-    ...
-    content: {
-        label: Article.human_attribute_name(:content)
-        hide: [:index, :search],
-    }
-    ...
+  content: {
+    label: Article.human_attribute_name(:content)
+    hide: [:index, :search],
+  }
+  ...
 end
 ```
 
@@ -128,6 +128,22 @@ Additionaly you can pass :search, :search_form and :model_form, where search hid
 
 You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the (custom renderer)[# Custom renderer] section.
 
+### Change date and time formats
+If you have date, time or datetime attributes you can change the format those values are shown.
+Just pass a _format_ option. Those option must hold a format string. You can refer to the (strftime documentation)[https://apidock.com/ruby/DateTime/strftime] to see how to build the format string.
+
+
+```
+def render_info_article
+  {
+    date: {
+      label: Article.human_attribute_name(:date)
+      format: '%F %H:%M'
+    },
+    ...
+  }
+end
+```
 
 ## Associations
 ez-on-rails forms and partials are able to render associations on a human readable way.
@@ -172,31 +188,31 @@ Maybe you also just want to change the field type of the attribute, eg. maybe yo
 In this case you can define the type of the attribute. This will skip the method that tries to identify the attributes type based on the model information.
 
 ```
-  def render_info_article
-    {
-      category: {
-        label: Article.human_attribute_name(:category),
-        type: :enum
-      },
-      ...
-    }
-  end
+def render_info_article
+  {
+    category: {
+      label: Article.human_attribute_name(:category),
+      type: :enum
+    },
+    ...
+  }
+end
 ```
 
 There are some special types ez-on-rails provides that are often used for some cases, like a searchable combobox for select fields.
 Those types accept a data option holding additional information they need to render the field.
 
 ```
-  def render_info_article
-    {
-      author: {
-        label: Article.human_attribute_name(:author),
-        type: :combobox,
-        data: User.all.map { |user| [user.username, user.id] }
-      },
-      ...
-    }
-  end
+def render_info_article
+  {
+    author: {
+      label: Article.human_attribute_name(:author),
+      type: :combobox,
+      data: User.all.map { |user| [user.username, user.id] }
+    },
+    ...
+  }
+end
 ```
 
 As you can see in this example, the data field passed to the combobox holds the selectable items, in this case all users as authors.
@@ -208,6 +224,7 @@ ez-on-rails provides the following special types:
 * :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
 * :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
 * :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default. The :data field is used to define an alternative enum name here. See (enums section)[## Enums] for details
+* :collection_select - Shows a has_many relation as selectable checkbox list. The :data attributes holds an hash having the selectable :items and a :label_method. See (checkbox lists section)[## Checkbox lists] for details.
 
 ## Enums
 Rails enums are safed as integer values hence the method to identify the attributes type will per default only show an integer field.
@@ -215,12 +232,14 @@ To show the enum as selectable human readable field, you need to specify the typ
 
 ```
 def render_info_article
-  category: {
-    label: Article.human_attribute_name(:category),
-    type: :enum,
-    data: :optional_other_enum_name  
+  {
+    category: {
+      label: Article.human_attribute_name(:category),
+      type: :enum,
+      data: :optional_other_enum_name  
+    }
+    ...
   }
-  ...
 end
 ```
 
@@ -297,8 +316,8 @@ You also need to include the Helper module that holds the render_info method of 
 
 ```
 class ArticlesController < EzOnRails::ResourceController
-    include TagsHelper
-    ...
+  include TagsHelper
+  ...
 end
 ```
 
@@ -350,15 +369,38 @@ ez-on-rails can handle this by only passing the name of the childs render_info m
 ```
 def render_info_article
   {
-    ...
     references_articles: {
       label: Article.human_attribute_name(:references_articles),
       type: :nested_form,
       data: 'render_info_article'
+    },
+    ...
+  }
+end
+```
+
+## Checkbox lists
+You can show a has_many relation as check-list of selectable items.
+
+In this case the render_info expects the data field to hold the information what items should be shown and what method is used to get the human readable labels of this items.
+
+```
+def render_info_article
+  {
+    tags: {
+      label: Article.human_attribute_name(:tags),
+      type: :collection_select,
+      data: {
+        items: Tag.all,
+        label_method: :name
+      }
     }
   }
 end
 ```
+
+This results in a list of Tag names having a checkbox to be able to assign them to the articles has_many relation.
+
 
 # Custom renderer
 
