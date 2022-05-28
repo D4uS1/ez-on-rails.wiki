@@ -8,6 +8,9 @@ module ArticlesHelper
       title: {
         label: Article.human_attribute_name(:title)
       },
+      title_image: {
+        label: Article.human_attribute_name(:title_image)
+      },
       content: {
         label: Article.human_attribute_name(:content),
         hide: [:index, :search]
@@ -16,11 +19,18 @@ module ArticlesHelper
         label: Article.human_attribute_name(:author),
         label_method: :username
       },
+      category: {
+        label: Article.human_attribute_name(:category),
+        type: :enum
+      },
+      tags: {
+        label: Article.human_attribute_name(:tags),
+        label_method: :name
+      },
       created_at: {
         label: Article.human_attribute_name(:created_at)
       },
       published: {
-        type: :boolean,
         label: Article.human_attribute_name(:published)
       }
     }
@@ -114,9 +124,43 @@ end
 ```
 
 You can pass any partial name that usually matches the default scaffold actions names (new, edit, show, index).
-Additionaly you can pass :search and :model_form, where search hides the attribute from the search form on the index page and model_form hides the attribute from new and edit.
+Additionaly you can pass :search, :search_form and :model_form, where search hides the attribute from the search result page, search_form hides the attribute from the search form on the index page and model_form hides the attribute from new and edit.
 
 You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the (custom renderer)[# Custom renderer] section.
+
+
+## Associations
+ez-on-rails forms and partials are able to render associations on a human readable way.
+This is possible for every type of association, from has_one over belongs_to to has_many and has_many through.
+
+```
+def render_info_article
+  author: {
+    label: Article.human_attribute_name(:author)
+    label_method: :username,
+    hide_link_to: true,
+  },
+  tags: {
+    label: Article.human_attribute_name(:tags)
+    label_method: :name,
+    separator: ',',
+    url_for: proc { |obj| "#{url_for(obj)}/details" },
+    render_as: :check_boxes
+  }
+...
+end
+```
+The most needed basic option here is the __label_nethod__. This defines the attribute name of the associated model that is used to show the current relation. For instance this could be the username, hence you don't have to select an associated user using its id.
+
+__separator__ is used to define how has_many relations are seperated in the views in the index und show actions.
+
+__hide\_link\_to__  can be used to prevent the association from being rendered with a hyperlink to its show page. Per default all associations are rendered with those hyperlinks.
+
+__url_for__ overwrites the hyperlink targets to the records show pages. This can either be a proc or a string. The proc takes the object itself as paremeter. This enables you to build restful urls. If url_for is not provided, the target will be the default rest show action.
+
+__render\_as\__ gives the ability to change the render behavior for edit views. 
+This can be :check_boxes, :radio_buttons, :select oder :combobox. 
+If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
 
 
 ## Attribut types
@@ -130,9 +174,9 @@ In this case you can define the type of the attribute. This will skip the method
 ```
   def render_info_article
     {
-      published: {
-        label: Article.human_attribute_name(:published),
-        type: :boolean
+      category: {
+        label: Article.human_attribute_name(:category),
+        type: :enum
       },
       ...
     }
@@ -163,7 +207,9 @@ ez-on-rails provides the following special types:
 * :select  - Shows a dropdown dropdown for selection, the :data option is used to define the selectable items (like in the combobox example above)
 * :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
 * :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
+* :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default, see (enums section)[## Enums] for details
 
+## Enums
 
 ## Nested forms
 
