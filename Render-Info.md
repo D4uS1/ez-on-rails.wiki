@@ -9,7 +9,8 @@ module ArticlesHelper
         label: Article.human_attribute_name(:title)
       },
       title_image: {
-        label: Article.human_attribute_name(:title_image)
+        label: Article.human_attribute_name(:title_image),
+        type: :image
       },
       content: {
         label: Article.human_attribute_name(:content),
@@ -116,7 +117,7 @@ Attributes can be hidden in any view. Just pass an array with the views names wh
 ```
 def render_info_article
   content: {
-    label: Article.human_attribute_name(:content)
+    label: Article.human_attribute_name(:content),
     hide: [:index, :search],
   }
   ...
@@ -137,7 +138,7 @@ Just pass a _format_ option. Those option must hold a format string. You can ref
 def render_info_article
   {
     date: {
-      label: Article.human_attribute_name(:date)
+      label: Article.human_attribute_name(:date),
       format: '%F %H:%M'
     },
     ...
@@ -153,7 +154,7 @@ This can be omitted by passing the _no_sort_ option.
 def render_info_article
   {
     tags: {
-      label: Article.human_attribute_name(:tags)
+      label: Article.human_attribute_name(:tags),
       no_sort: true
     },
     ...
@@ -171,11 +172,11 @@ The _help_ option accepts a string or a proc. The proc gets the form object from
 def render_info_article
   {
     title: {
-      label: Article.human_attribute_name(:title)
+      label: Article.human_attribute_name(:title),
       help: 'Please do not use clickbaits here. This would be just frustrating.'
     },
     tags: {
-      label: Article.human_attribute_name(:tags)
+      label: Article.human_attribute_name(:tags),
       help: proc { |form| "This will add associations of #{form.object.class.to_s} records." }
     }
   }
@@ -192,11 +193,11 @@ You can either pass the value directly or some proc. If you pass a proc, the blo
 def render_info_article
   {
     title: {
-      label: Article.human_attribute_name(:title)
+      label: Article.human_attribute_name(:title),
       default_value: 'New Article'
     },
     date: {
-      label: Article.human_attribute_name(:date)
+      label: Article.human_attribute_name(:date),
       default_value: proc { |form| form.object.created_at || Time.zone.now },
     },
     ...
@@ -211,12 +212,12 @@ This is possible for every type of association, from has_one over belongs_to to 
 ```
 def render_info_article
   author: {
-    label: Article.human_attribute_name(:author)
+    label: Article.human_attribute_name(:author),
     label_method: :username,
     hide_link_to: true,
   },
   tags: {
-    label: Article.human_attribute_name(:tags)
+    label: Article.human_attribute_name(:tags),
     label_method: :name,
     separator: ',',
     url_for: proc { |obj| "#{url_for(obj)}/details" },
@@ -237,6 +238,62 @@ __render\_as\__ gives the ability to change the render behavior for edit views.
 This can be :check_boxes, :radio_buttons, :select oder :combobox. 
 If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
 
+## Active storage attachments
+Active storage attachments should be rendered using a dropzone to upload fields as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
+
+But you are able to pass some additional information to restrict the uploaded content.
+Therefore you can pass a data hash, having the values max_size, accept and max_files.
+
+__max_size__ defines the maximum allowed size of one file (in bytes). This defaults to 10Mb.
+
+__accept__ defines the type of of allowed files. Eg. 'image/*'
+
+__max_files__ defines the maximum number of files for a has_many_attached relation. This defaults to 5.
+
+Additionally you can pass a _seperator_ option, that defines how the attachments for has_many_attched relations should be seperated in the showing views.
+
+```
+def rebder_info_article 
+  {
+    title_image: {
+      label: Article.human_attribute_name(:title_image),
+      data: { 
+        max_size: 1000000,
+        accept: 'image/*'
+      } 
+    },
+    attachments: {
+      label: Article.human_attribute_name(:attachments),
+      separator: ',',
+      data: { 
+        max_size: 1000000,
+        max_files: 5,
+        accept: 'application/pdf'
+      } 
+    }
+}
+end
+```
+
+NOTE: The components to upload active storage files do not use the default active storage routes. This normally should not have any impact to your system. See [Active Storage Endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints) documentation for details.
+
+### Special feature: Images as type
+If you want your image attachment to be clickable and only show a thumbnail that is clickable and opens a full view modal, you just can pass the _type: :image_ or _type: :images_ option. 
+
+```
+def rebder_info_model_article
+  {
+    title_image: {
+      label: Article.human_attribute_name(:title_image),
+      type: :image
+    },
+    image_attachments: {
+      label: Article.human_attribute_name(:image_attachments),
+      type: :images
+    }
+  }
+end
+```
 
 ## Attribut types
 Normally the type of each attribute in the render_info will be automaticly identified to render the correct field.
