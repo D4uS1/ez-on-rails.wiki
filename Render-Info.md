@@ -27,8 +27,8 @@ module ArticlesHelper
         label: Article.human_attribute_name(:tags),
         label_method: :name
       },
-      created_at: {
-        label: Article.human_attribute_name(:created_at)
+      date: {
+        label: Article.human_attribute_name(:date)
       },
       published: {
         label: Article.human_attribute_name(:published)
@@ -215,13 +215,12 @@ To show the enum as selectable human readable field, you need to specify the typ
 
 ```
 def render_info_article
-    category: {
-        label: Article.human_attribute_name(:category),
-        type: :enum,
-        data: :optional_other_enum_name  
-    }
-    ...
-
+  category: {
+    label: Article.human_attribute_name(:category),
+    type: :enum,
+    data: :optional_other_enum_name  
+  }
+  ...
 end
 ```
 
@@ -243,8 +242,123 @@ en:
 ```
 
 ## Nested forms
+ez-on-rails is able to show nested forms using [cocoon](https://github.com/nathanvda/cocoon).
 
-TEST
+There are several steps needed to get this to work. First you need to pass the _type: :nested_form_ option to the target association in the parents render_info. You also have to pass an hash to the data field holding the _render_info_ of the child model.
+
+```
+def render_info_article
+  {
+    tags: {
+      label: Article.human_attribute_name(:tags),
+      type: :nested_form,
+      data: {
+         render_info: render_info_tag
+      }
+    },
+    ...
+  }
+end
+```
+
+Inside the render_info of the child model you need to pass the option _nested: true_ to every attribute you want to have shown in the nested form.
+
+```
+...
+def render_info_tag
+  {
+    name: {
+      label: Tag.human_attribute_name(:name),
+      nested: true
+    },
+    color: {
+      label: Tag.human_attribute_name(:color),
+      nested: true
+    },
+    created_by: {
+      label: Tag.human_attribute_name(:created_by)
+    }
+  }
+end
+
+```
+
+Dont forget to add the _accepts_nested_attributes_for_ hook to your parent model.
+
+```
+class Article < ApplicationRecord
+  accepts_nested_attributes_for :tags, allow_destroy: true
+  ...
+end
+
+```
+
+You also need to include the Helper module that holds the render_info method of you child to your parents controller. Otherwise the controller is not able to find the render_info method.
+
+```
+class ArticlesController < EzOnRails::ResourceController
+    include TagsHelper
+    ...
+end
+```
+
+Thats it. Your nested form should now work.
+
+### Additional nested forms options
+If you want to customize the nested_forms partial you just need to pass the partial name to the data hash of the parents nested form attribute. This is optional, because ez-on-rails uses some own partial to render nested_forms that should have the same render behavior like the default model_form partials.
+
+```
+def render_info_article
+  {
+    tags: {
+      label: Article.human_attribute_name(:tags),
+      type: :nested_form,
+      data: {
+        render_info: render_info_tag,
+        partial: 'custom_tag_form'
+      }
+    },
+    ...
+  }
+end
+```
+
+The links to add or remove associations can be hidden. This is useful if you want to have a fix amount of nested attributes.
+
+```
+def render_info_article
+  {
+    tags: {
+      label: Article.human_attribute_name(:tags),
+      type: :nested_form,
+      data: {
+        render_info: render_info_tag,
+        hide_add: true,
+        hide_remove: true
+      }
+    },
+    ...
+  }
+end
+```
+
+### Special case: self references in nested forms
+In some cases you want to have a self reference, eg. if some article has some referenced articles.
+The problem here is that if you use the render_info in the nested_form option, you would produce an endless loop ending in a stack overwlow error, because the render_info would call itself recursively.
+ez-on-rails can handle this by only passing the name of the childs render_info method as string.
+
+```
+def render_info_article
+  {
+    ...
+    references_articles: {
+      label: Article.human_attribute_name(:references_articles),
+      type: :nested_form,
+      data: 'render_info_article'
+    }
+  }
+end
+```
 
 # Custom renderer
 
