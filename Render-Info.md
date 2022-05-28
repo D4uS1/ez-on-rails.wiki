@@ -36,6 +36,7 @@ Note that per default also the permitted parametrs are recognized via the render
 
 The following sections will provide information about how to use the render_info and what is possible to do with it.
 
+# Render Info options
 ## Labels
 The label option is used to identify the label shown in the models views. It is used in every partial, eg. it defines the title in the index table or the label of the attribute in the form.
 
@@ -73,6 +74,7 @@ end
 
 By the way, if you generated the resource via the ezscaff generator, I18n localization files were also generated, hence you can use the translations of the attributes label like in the first example of this section.
 
+
 ## Search labels
 Like the default labels, you can define labels for the search form on the index page of the resource.
 ez-on-rails distinguishes this because in some cases you may change the search operator from contains to somer other search method, hence the label may be misleading.
@@ -95,6 +97,27 @@ def render_info_article
   }
 end
 ```
+
+
+### Hide attributes
+Attributes can be hidden in any view. Just pass an array with the views names where you dont want the attribute to be shown. 
+
+```
+def render_info_article
+    ...
+    content: {
+        label: Article.human_attribute_name(:content)
+        hide: [:index, :search],
+    }
+    ...
+end
+```
+
+You can pass any partial name that usually matches the default scaffold actions names (new, edit, show, index).
+Additionaly you can pass :search and :model_form, where search hides the attribute from the search form on the index page and model_form hides the attribute from new and edit.
+
+You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the (custom renderer)[# Custom renderer] section.
+
 
 ## Attribut types
 Normally the type of each attribute in the render_info will be automaticly identified to render the correct field.
@@ -139,9 +162,12 @@ ez-on-rails provides the following special types:
 * :password   - Shows a password field holding dots as characters, also hides the field in the show views
 * :select  - Shows a dropdown dropdown for selection, the :data option is used to define the selectable items (like in the combobox example above)
 * :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
-* :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](##Nested forms) shows the details how use them.
+* :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
 
-##Nested forms
+
+## Nested forms
 
 TEST
+
+# Custom renderer
 
