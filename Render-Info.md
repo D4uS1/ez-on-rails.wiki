@@ -128,7 +128,7 @@ Additionaly you can pass :search, :search_form and :model_form, where search hid
 
 You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the (custom renderer)[# Custom renderer] section.
 
-### Change date and time formats
+## Change date and time formats
 If you have date, time or datetime attributes you can change the format those values are shown.
 Just pass a _format_ option. Those option must hold a format string. You can refer to the (strftime documentation)[https://apidock.com/ruby/DateTime/strftime] to see how to build the format string.
 
@@ -139,6 +139,65 @@ def render_info_article
     date: {
       label: Article.human_attribute_name(:date)
       format: '%F %H:%M'
+    },
+    ...
+  }
+end
+```
+
+## Disable sort option
+In the index action and search results the user is able to sort the results by clicking the results table header.
+This can be omitted by passing the _no_sort_ option.
+
+```
+def render_info_article
+  {
+    tags: {
+      label: Article.human_attribute_name(:tags)
+      no_sort: true
+    },
+    ...
+  }
+end
+```
+
+
+### Form help and hint texts
+It is possible to add some hints to the form, like the information how long a password needs to be to be accepted.
+
+The _help_ option accepts a string or a proc. The proc gets the form object from the rails _form_with_ or _form_for_ helper.
+
+```
+def render_info_article
+  {
+    title: {
+      label: Article.human_attribute_name(:title)
+      help: 'Please do not use clickbaits here. This would be just frustrating.'
+    },
+    tags: {
+      label: Article.human_attribute_name(:tags)
+      help: proc { |form| "This will add associations of #{form.object.class.to_s} records." }
+    }
+  }
+end
+```
+
+
+## Default Values
+You can provide default values the form field should be filled with if no input was provided yet.
+
+You can either pass the value directly or some proc. If you pass a proc, the block gets the form object from the rails _form_with_ or _form_for_ helper as first argument.
+
+```
+def render_info_article
+  {
+    title: {
+      label: Article.human_attribute_name(:title)
+      default_value: 'New Article'
+    },
+    date: {
+      label: Article.human_attribute_name(:date)
+      default_value: proc { |form| form.object.created_at || Time.zone.now },
     },
     ...
   }
