@@ -73,6 +73,75 @@ end
 
 By the way, if you generated the resource via the ezscaff generator, I18n localization files were also generated, hence you can use the translations of the attributes label like in the first example of this section.
 
+## Search labels
+Like the default labels, you can define labels for the search form on the index page of the resource.
+ez-on-rails distinguishes this because in some cases you may change the search operator from contains to somer other search method, hence the label may be misleading.
 
+You are also able to use strings or procs here.
 
+```
+def render_info_article
+  {
+    title: {
+      search_label: 'Title'
+    },
+    content: {
+      search_label: proc { tag.span 'Content', class: 'content-label-style' }
+    },
+    author: {
+      search_label: Article.human_attribute_name(:author)
+    },
+    ...
+  }
+end
+```
+
+## Attribut types
+Normally the type of each attribute in the render_info will be automaticly identified to render the correct field.
+
+In some cases this may not work, esepcially if the attribute you defined is not related to the model but is some additional content.
+Maybe you also just want to change the field type of the attribute, eg. maybe you want to use a number field for some string.
+
+In this case you can define the type of the attribute. This will skip the method that tries to identify the attributes type based on the model information.
+
+```
+  def render_info_article
+    {
+      published: {
+        label: Article.human_attribute_name(:published),
+        type: :boolean
+      },
+      ...
+    }
+  end
+```
+
+There are some special types ez-on-rails provides that are often used for some cases, like a searchable combobox for select fields.
+Those types accept a data option holding additional information they need to render the field.
+
+```
+  def render_info_article
+    {
+      author: {
+        label: Article.human_attribute_name(:author),
+        type: :combobox,
+        data: User.all.map { |user| [user.username, user.id] }
+      },
+      ...
+    }
+  end
+```
+
+As you can see in this example, the data field passed to the combobox holds the selectable items, in this case all users as authors.
+This is an array of array, holding the labels and identifiers for the selection.
+
+ez-on-rails provides the following special types:
+* :password   - Shows a password field holding dots as characters, also hides the field in the show views
+* :select  - Shows a dropdown dropdown for selection, the :data option is used to define the selectable items (like in the combobox example above)
+* :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
+* :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](##Nested forms) shows the details how use them.
+
+##Nested forms
+
+TEST
 
