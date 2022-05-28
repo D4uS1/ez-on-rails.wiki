@@ -1,0 +1,16 @@
+# Active Storage Endpoints
+The rails default active storage endpoints for direct upload are open and only protected using an authenticity token.
+This behavior is lacky if you want to have more control about the permission to upload files.
+
+ez-on-rails provides custom endpoints you can control the access to. This is esepcially useful if you want to upload files from some client using the API that does not have authennticity tokens.
+
+To prevent the default endpoints from being used, the [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) disables those by copying an initializer to your initializers directory. 
+If you want to disable this behavior and make use of the default endpoints, just delete the file __config/initializers/disable_active_storage_default_routes.rb__ or comment out its content.
+
+Those are the new available endpoints for uploading and destroying active storage attachments:
+* POST api/active_storage/blobs/create_direct_upload - returns the information to upload a file to the storage service your application uses, this endpoint can be used like the default endpoint is used. The only difference here is that you need to authenticate using the authentication methods described on the [API page](https://github.com/D4uS1/ez-on-rails/wiki/API)
+* DELETE api/active_storage/blobs/:signed_id - removes the blob having the signed_id. Like the direct upload creation method, you need to authenticate using the API methods
+* POST ez_on_rails/active_storage/blobs/create_direct_upload - Can be used by the rails views to upload files like the default behavior. Used by the Dropzone that is rendered if you use the ez-on-rails forms
+* DELETE ez_on_rails/active_storage/blobs/:signed_id - Can be used by the rails views to delete files. Used by the Dropzone that is rendered if you use the ez-on-rails forms
+
+The access is restricted using the [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System). Hence you just need to create the corresponding group accesses. The ezapp generator creates entries to restrict the access to members that must be signed in to your application. You are free to change those entry in the __db/seeds.rb__ file.
