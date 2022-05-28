@@ -211,19 +211,21 @@ This is possible for every type of association, from has_one over belongs_to to 
 
 ```
 def render_info_article
-  author: {
-    label: Article.human_attribute_name(:author),
-    label_method: :username,
-    hide_link_to: true,
-  },
-  tags: {
-    label: Article.human_attribute_name(:tags),
-    label_method: :name,
-    separator: ',',
-    url_for: proc { |obj| "#{url_for(obj)}/details" },
-    render_as: :check_boxes
+  {
+    author: {
+      label: Article.human_attribute_name(:author),
+      label_method: :username,
+      hide_link_to: true,
+    },
+    tags: {
+      label: Article.human_attribute_name(:tags),
+      label_method: :name,
+      separator: ',',
+      url_for: proc { |obj| "#{url_for(obj)}/details" },
+      render_as: :check_boxes
+    },
+    ...
   }
-...
 end
 ```
 The most needed basic option here is the __label_nethod__. This defines the attribute name of the associated model that is used to show the current relation. For instance this could be the username, hence you don't have to select an associated user using its id.
@@ -400,7 +402,6 @@ end
 Inside the render_info of the child model you need to pass the option _nested: true_ to every attribute you want to have shown in the nested form.
 
 ```
-...
 def render_info_tag
   {
     name: {
@@ -423,6 +424,7 @@ Dont forget to add the _accepts_nested_attributes_for_ hook to your parent model
 
 ```
 class Article < ApplicationRecord
+  ...
   accepts_nested_attributes_for :tags, allow_destroy: true
   ...
 end
