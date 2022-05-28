@@ -6,6 +6,9 @@ ez-on-rails provides custom endpoints you can control the access to. This is ese
 
 To prevent the default endpoints from being used, the [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) disables those by copying an initializer to your initializers directory. 
 If you want to disable this behavior and make use of the default endpoints, just delete the file __config/initializers/disable_active_storage_default_routes.rb__ or comment out its content.
+Additionaly the generator added routes to your __config/routes.rb__ file for the default active storage endpoint.
+This is needed to be able to have already readable access to the files. The "dangerous" routes were commented out here. You are free to change the routes here, but normally this should not be necessray because with the new behavior you are able to create, delete and show file blobs.
+Refer to the [rails repositoy](https://github.com/rails/rails/blob/a205f5110d69903857c09fbca079c112f14ebdc6/activestorage/config/routes.rb) to see the normally full available routes.
 
 Those are the new available endpoints for uploading and destroying active storage attachments:
 * POST api/active_storage/blobs/create_direct_upload - returns the information to upload a file to the storage service your application uses, this endpoint can be used like the default endpoint is used. The only difference here is that you need to authenticate using the authentication methods described on the [API page](https://github.com/D4uS1/ez-on-rails/wiki/API)
