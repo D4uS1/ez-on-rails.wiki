@@ -162,7 +162,7 @@ end
 ```
 
 
-### Form help and hint texts
+## Form help and hint texts
 It is possible to add some hints to the form, like the information how long a password needs to be to be accepted.
 
 The _help_ option accepts a string or a proc. The proc gets the form object from the rails _form_with_ or _form_for_ helper.
