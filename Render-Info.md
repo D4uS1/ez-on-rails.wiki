@@ -284,6 +284,7 @@ ez-on-rails provides the following special types:
 * :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
 * :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default. The :data field is used to define an alternative enum name here. See (enums section)[## Enums] for details
 * :collection_select - Shows a has_many relation as selectable checkbox list. The :data attributes holds an hash having the selectable :items and a :label_method. See (checkbox lists section)[## Checkbox lists] for details.
+* :duration - Shows a duration select. :data is used to limit the selection here. See (durations section)[## Durations] for details.
 
 ## Enums
 Rails enums are safed as integer values hence the method to identify the attributes type will per default only show an integer field.
@@ -460,6 +461,28 @@ end
 
 This results in a list of Tag names having a checkbox to be able to assign them to the articles has_many relation.
 
+
+## Durations
+Rails allowes to handle duration attributes using ActiveSupport::Duration.
+ez-on-rails can render those duration objects. You just need to pass the _type: :duration_ option.
+
+If you want to limit the number of years the user can select, you can pass the _max_years_ option in the _data_ hash.
+If you dont pass those value, the default maximum selectable duration will be 10 years.
+
+```
+def render_info_article
+  {
+    lifetime: {
+      label: Article.human_attribute_name(:lifetime),
+      type: :duration,
+      data: {
+        max_years: 2,
+      }
+    },
+    ...
+  }
+end
+```
 
 # Custom renderer
 
