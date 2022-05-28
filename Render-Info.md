@@ -36,6 +36,43 @@ Note that per default also the permitted parametrs are recognized via the render
 
 The following sections will provide information about how to use the render_info and what is possible to do with it.
 
+## Labels
+The label option is used to identify the label shown in the models views. It is used in every partial, eg. it defines the title in the index table or the label of the attribute in the form.
+
+Additionally a labels style can be changed via the __label_class__ option. You can pass any css classes here.
+
+```
+def render_info_article
+  {
+    title: {
+      label: 'Title',
+      label_class: 'title-label-style'
+    },
+    ...
+  }
+end
+```
+
+Alternatively you can pass a proc to the label to completely customize the rendering.
+The return value of the block is the shown content in the label. If nil will be returned, the label will be hidden.
+
+```
+def render_info_article
+  {
+    title: {
+      label: proc { tag.span 'Title', class: 'title-label-style' }
+    },
+    content: {
+      label: proc { nil }
+    },
+    ...
+  }
+end
+
+```
+
+By the way, if you generated the resource via the ezscaff generator, I18n localization files were also generated, hence you can use the translations of the attributes label like in the first example of this section.
+
 
 
 
