@@ -109,7 +109,7 @@ end
 ```
 
 
-### Hide attributes
+## Hide attributes
 Attributes can be hidden in any view. Just pass an array with the views names where you dont want the attribute to be shown. 
 
 ```
@@ -207,9 +207,40 @@ ez-on-rails provides the following special types:
 * :select  - Shows a dropdown dropdown for selection, the :data option is used to define the selectable items (like in the combobox example above)
 * :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
 * :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
-* :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default, see (enums section)[## Enums] for details
+* :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default. The :data field is used to define an alternative enum name here. See (enums section)[## Enums] for details
 
 ## Enums
+Rails enums are safed as integer values hence the method to identify the attributes type will per default only show an integer field.
+To show the enum as selectable human readable field, you need to specify the type: :enum option to the render info.
+
+```
+def render_info_article
+    category: {
+        label: Article.human_attribute_name(:category),
+        type: :enum,
+        data: :optional_other_enum_name  
+    }
+    ...
+
+end
+```
+
+If the enum you want to provide is not named like the database column of your model, you can pass the alternative name as :data field.
+This is usually not necessary. 
+
+To translate the enum values correctly, you need to provide the translated values in the I18n locale file of your model.
+The following structure is expected here:
+
+```
+en:
+  activerecord:
+    enums:
+      article:
+        category:
+          science: "Science"
+          economy: "Economy"
+          other: "Other"
+```
 
 ## Nested forms
 
