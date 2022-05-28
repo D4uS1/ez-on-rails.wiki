@@ -126,11 +126,11 @@ end
 You can pass any partial name that usually matches the default scaffold actions names (new, edit, show, index).
 Additionaly you can pass :search, :search_form and :model_form, where search hides the attribute from the search result page, search_form hides the attribute from the search form on the index page and model_form hides the attribute from new and edit.
 
-You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the (custom renderer)[# Custom renderer] section.
+You also can hide the attribute from custom renderers. Since this is an advanced feature, refer to the [custom renderer](# Custom renderer) section.
 
 ## Change date and time formats
 If you have date, time or datetime attributes you can change the format those values are shown.
-Just pass a _format_ option. Those option must hold a format string. You can refer to the (strftime documentation)[https://apidock.com/ruby/DateTime/strftime] to see how to build the format string.
+Just pass a _format_ option. Those option must hold a format string. You can refer to the [strftime documentation](https://apidock.com/ruby/DateTime/strftime) to see how to build the format string.
 
 
 ```
