@@ -205,6 +205,22 @@ def render_info_article
 end
 ```
 
+## Passing html options
+You can pass html options that usualy can be used by the rails form helpers by setting the _html_options_ option.
+
+```
+  def render_info_article
+    {
+      title: {
+        label: Article.human_attribute_name(:title),
+        html_options: {
+          class: 'title-style-class'
+        }
+      }
+    }
+  end
+```
+
 ## Associations
 ez-on-rails forms and partials are able to render associations on a human readable way.
 This is possible for every type of association, from has_one over belongs_to to has_many and has_many through.
@@ -239,6 +255,7 @@ __url_for__ overwrites the hyperlink targets to the records show pages. This can
 __render\_as\__ gives the ability to change the render behavior for edit views. 
 This can be :check_boxes, :radio_buttons, :select oder :combobox. 
 If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
+
 
 ## Active storage attachments
 Active storage attachments should be rendered using a dropzone to upload fields as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
