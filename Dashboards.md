@@ -94,6 +94,58 @@ The tiles option is expected to be an array of tile information. Every tile can 
 Every option is optional and only rendered if it is passed.
 
 ## Create a dashboard manually
+If you want to create a dashboard without the generator, you have to create a route, controller, helper and view, as usual.
 
+The route located in _config/routes.rb_ is a default rails route, nothing special:
+```
+...
+namespace :content do 
+ get 'dashboard', to: 'dashboard#index'
+end
+```
 
+The controller should inherit from __EzOnRails::ApplicationController__.
+This is necessary to provide the necessary helpers, permission system and layout. 
+You can pass a title by overriding the default __set_title__ method. You can also create a __sub_title__ in the action itself. Both are rendered on the top of the page.
+The following example is namespaced, hence it should be located in __app/controllers/content/dashboard_controller.rb__.
 
+```
+class Content::DashboardController < EzOnRails::ApplicationController
+  # GET content/dashboard
+  def index
+    @subtitle = t(:content_dashboard_subtitle)
+  end
+
+  protected
+
+  # See description of set_title in ApplicationController.
+  def set_title
+    @title = t(:content_title)
+  end
+end
+```
+
+The hexample elper file having the dash info that provides the information what tiles should be rendered should be located in __app/helpers/content/dashboard_helper.rb__. Have a look at the [dash info section](## Dash info) to see what the dash info should return.
+
+```
+module Content::DashboardHelper
+  module_function
+
+  def dash_info_content
+    ...
+  end
+end
+```
+
+The view file should be in this case located in __app/views/content/dashboard/index.html.slim__ and should have the following content:
+
+```
+= render partial: 'ez_on_rails/shared/dashboard', locals: {\
+    dash_info: dash_info_content,
+    borderless: true\
+  }
+```
+
+The __borderless__ property here indicates that the tiles should have no borders.
+
+Thats it, now you should see the dashboard by calling your created routed. 
