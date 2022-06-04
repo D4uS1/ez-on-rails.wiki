@@ -1,7 +1,7 @@
 # Permission System
 Ez-on-rails provides a permission system to restrict the access to pages and resources.
 This permission system is group based and configurable in the user management of the [administration area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
-We recommend to save the basic restrictions to the seeds file. Some ez-on-rails generators like [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) or [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generate default entries to restrict the access.
+We recommend to save the basic restrictions to the seeds file. Some ez-on-rails generators like [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) or [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generate default entries to restrict the access. This generators also provide specs to test the restrictions.
 
 There are two types of restrictions we have to distinguish. The restriction to pages the user can call and the restriction to resources the user can own. Ez-on-rails does not only provide you with the ability to restrict the acces to actions, controllers and namespaces, it also provides the ability to define resources as "user owned resources". Those ownerships are restricted to the user who created the resource, but can also be shared to other users or groups.
 
@@ -65,7 +65,7 @@ group = EzOnRails::Group.create name: 'Articles Restriction Group'
 EzOnRails::GroupAccess.create group: group, namespace: 'content', controller: 'articles', action: nil
 
 # assign the group to the user, hence the user can access it
-user = User.find_by(1337)
+user = User.find(1337)
 user.groups << group
 ```
 
