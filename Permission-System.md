@@ -92,23 +92,20 @@ But it is also possible to share the resource to other groups or users.
 The following section will describe how you can enable sharing and how this works.
 
 ## Sharing of Ownership resources
-This part of the readme is currently in german. I will try to translate it soon:
-
-Resourcen die als "Eigentum" gekennzeichnet sind, also diejenigen zu denen eine __OwnershipInfo__ existiert,
-können freigegeben werden, sodass nicht nur der owner, sondern auch beliebige andere Benutzer Zugriff auf die Resource erlangen.
-
-Um dies zu ermöglichen muss der Scaffold Generator (siehe [EzScaff](###ezscaff )) mit der Option __--sharable__ aufgerufen werden.
-
+Ownershiped resources can be shared to other groups or users, if the __sharing__ attribute of the ownership definition is set to true:
 ```
-rails generate ez_on_rails:ezscaff SharableResource some_value:string --sharable
+EzOnRails::OwnershipInfo.find_or_create_by! resource: Article.to_s do |ownership_info|
+  ownership_info.resource =  Article.to_s
+  ownership_info.sharable = true
+  ownership_info.on_owner_destroy = :resource_destroy
+end
 ```
 
-Nun enthält die Resource alle erforderlichen Beziehungen um die Freigabe zu erteilen.
-Falls die Resource bereits existiert, aber bei der Erstellung kein __sharable__ Flag übergeben wurde, kann dies auch manuell ermöglicht werden, 
-indem man zwei Dateien anpasst.
-1. Im Model müssen folgende Beziehungen ergänzt werden:
+However, you need to add the associations to the model to the groups the resource is shared to.
+
 ```
-...
+class Article < EzOnRails::ApplicationRecord
+  ...
   has_many :read_accesses, class_name: 'EzOnRails::ResourceReadAccess', dependent: :destroy, as: :resource
   has_many :read_accessible_groups,
            through: :read_accesses,
@@ -124,11 +121,49 @@ indem man zwei Dateien anpasst.
            through: :destroy_accesses,
            source: :group,
            class_name: 'EzOnRails::Group'
+  ...
+end
+```
+
+As you can see, you simply need to add the groups you want to share the record to, to the __read_accessible_groups__, __write_accessible_groups__ or/and __destroy_accessible_groups__ association, depending on if you want to give the users that are assigned to the group the ability to read, write or destroy the record.
+
+```
+...
+author_group = EzOnRails::Group.find_by name: 'authors'
+article = Article.create
+article.read_accessible_groups << author_group
+article.write_accessible_groups << author_group
 ...
 ```
-2. Im Helper müssen in der __render_info__ folgende Teile hzinzugefügt werden:
+
+In this example, all users that are assigned to the authors group are now able to write or read the deleted record.
+If you use the default rest actions in the __EzOnRails::ResourceController__ or __EzOnRails::Api::ResourceController__, the permissions will be automaticly checked.
+
+Due to the fact that every user has its own user_group, you are also able to share the record only to single users.
 ```
 ...
+chief_editor = User.find_by username: 'John Doe'
+article = Article.create
+article.read_accessible_groups << chief_editor.user_group
+article.write_accessible_groups << chief_editor.user_group
+article.destroy_accessible_groups << chief_editor.user_group
+...
+```
+Now the chief editor can also read, write and delete the record.
+
+If you pass the __--sharable__ option to the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) the generator will generate the previously mentioned has_many associations for you.
+
+```
+rails generate ez_on_rails:ezscaff Article title:string --sharable
+```
+
+
+Tipp: Add the has_many relations to the [render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info), hence you can edit them in the backend.
+
+```
+module ArticlesHelper
+  def render_info_article
+    {
       read_accessible_groups: {
         label: t(:'ez_on_rails.ownership_info.read_accessible'),
         label_method: :name
@@ -140,23 +175,12 @@ indem man zwei Dateien anpasst.
       destroy_accessible_groups: {
         label: t(:'ez_on_rails.ownership_info.destroy_accessible'),
         label_method: :name
-      }
-...
+      },
+      ...
+    }
+  end
+end
 ```
 
-Hierüber wird auch ersichtlich wie das System funktioniert.
-Die Freigabe erfolgt über die Gruppen. Jedes Model kann drei Beziehungen zu Gruppen speichern:
-
-1. read_accessible_groups
-2. write_accessible_groups
-3. destroy_accessible_groups
-
-Wenn ein Benuter in der gleichen Gruppe ist, wie eine Gruppe die in _read_accessible_groups_ liegt, dann hat der Benutzer lesenden Zugriff auf die resource.
-Wenn ein Benuter in der gleichen Gruppe ist, wie eine Gruppe die in _write_accessible_groups_ liegt, dann hat der Benutzer schreibenden Zugriff auf die resource.
-Wenn ein Benuter in der gleichen Gruppe ist, wie eine Gruppe die in _destroy_accessible_groups_ liegt, dann hat der Benutzer die Erlaubnis, die Resource zu entfernen.
-
-Die Vorraussetzung hierfür ist, dass in __OwnershipInfos__ ein Datensatz für die Resource existiert, und die Resource hier als __sharable__ markiert ist.
-Der Owner hat natürlich immer vollen Zugriff auf die Resource.
-
-Da zu jedem Benutzer eine Gruppe existiert, kann man über dieses System auch nicht nur Gruppen, sondern auch einzelnen Benutzern die Freigabe erteilen.
+Now you can edit the sharings in the [administration backend[(https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
 
