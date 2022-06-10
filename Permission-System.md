@@ -70,16 +70,30 @@ user.groups << group
 ```
 
 ## Ownerships
+It is pssible to define models as "user owned resources". If this is the case, only the user who created a record of this model can view, edit or destroy the record. Ez-on-rails manages the owner assignment automaticly. The only thing you need to do is to define that a model is an "Ownership Model". The model needs to have the "owner" field, that needs to be a belongs_to association to the user. If you created the model using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff), the model will automaticly have the owner field appended.
+
+If the resource has the owner field, the only thing you need to do is to create an __EzOnRails::OwnershipInfo__ record that defines the model as ownership. We recommend to do this in your application seeds, that usually are located in the __db/seeds.rb__ file.
+
+```
+EzOnRails::OwnershipInfo.find_or_create_by! resource: Article.to_s do |ownership_info|
+  ownership_info.resource =  Article.to_s
+  ownership_info.on_owner_destroy = :resource_destroy
+end
+```
+
+As you can see, you can define what happens to the record if the owner is destroyed by defining the __on_owner_destroy__ attribute.
+If the following options are possible:
+* resource_nullify - Nullifies the owner field of the resource.
+* resource_destroy - Destroys the resource by using __destroy__, hence all rails callbacks are executed
+* desource_delete - Destroys the resource by using __delete__, hence rails callbacks are not executed
+
+Now every record that is created will automaticly have the owner assigned to the current signed in user.
+But it is also possible to share the resource to other groups or users.
+The following section will describe how you can enable sharing and how this works.
+
+## Sharing of Ownership resources
 This part of the readme is currently in german. I will try to translate it soon:
 
-Außerdem können Resourcen definiert werden, die als "Eigentum" angesehen werden. Wenn dies für eine Resource der Fall ist,
-kann ein Nutzer nur diejenigen Objekte einsehen und bearbeiten, die ihm selbst oder keinem zugewiesen sind.
-Dazu hat jedes mit ezscaff (später dazu mehr) erstelles Model ein "owner" Feld, welches einen Verweis auf einen Benutzer führt.
-Beim Anlegen eines Objektes wird automatisch der aktuell eingeloggte Benutzer als Eigentümer festgelegt.
-Natürlich steht es jedem Frei diese Logik zu überarbeiten. Deshalb basiert nahezu alles auf generierten Dateien und findet nicht
-heimlich in irgendeinem lib Ordner statt ;).
-
-## Erläuterung zu Freigaben
 Resourcen die als "Eigentum" gekennzeichnet sind, also diejenigen zu denen eine __OwnershipInfo__ existiert,
 können freigegeben werden, sodass nicht nur der owner, sondern auch beliebige andere Benutzer Zugriff auf die Resource erlangen.
 
@@ -146,8 +160,3 @@ Der Owner hat natürlich immer vollen Zugriff auf die Resource.
 
 Da zu jedem Benutzer eine Gruppe existiert, kann man über dieses System auch nicht nur Gruppen, sondern auch einzelnen Benutzern die Freigabe erteilen.
 
-In den __OwnershipInfos__ existiert auch die Info, was geschehen soll, wenn der Eigentümer einer Resource gelöscht wird.
-Der enum __on_owner_destroy__ kann auf die folgenden Werte gesetzt werden:
-* resource_nullify - Entfernt lediglich die Referenz im Resource objekt, ohne dieses zu löschen
-* resource_destroy - Löscht das Resource Objekt unter Ausführung der destroy Methode => Hooks werden aufgerufen
-* desource_delete - Löscht das Resource Objekt unter Ausführung der delete Methode => Hooks werden nicht aufgerufen
