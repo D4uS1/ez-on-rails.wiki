@@ -83,7 +83,6 @@ render partial: 'ez_on_rails/shared/enhanced_table',
                { content: Article.first.created_at.to_s }
              ],
              data: {
-               record_type: Article.to_s,
                record_id: Article.first.id
              }
            },
@@ -133,35 +132,38 @@ render partial: 'ez_on_rails/shared/enhanced_table',
 ```
 
 ### Enhanced table actions
-The following part of the readme is written in german. I will translate this in the near future :).
-Für die Selections existiert der Helper __EzOnRails::EzAjaxHelper__ zur interpretation von Parametern die mittels Ajax übermiottelt wurden.
-Dieser wird im __EzOnRails::ResourceController__ eingefügt. Er kann aber auch ohne Resource mittels include genutzt werden.
-Dazu später mehr im Abschnitt __Enhanced Table actions__.
+The __EzOnRails::EzAjaxHelper__ can be used to implement actions for the enhanced table.
+He is already included in the __EzOnRails::ResourceController__.
 
-Die Selektierung kann auch über die angabe des selectable vom index_partial heraus geschehen.
+If the user selects somr items in an enhanced table and executes an action for this items, there exist some helper methods giving you the necessary information about the executed action.
 
-Wählt der Benutzer eine Reihe von Zeilen aus einer Enhanced Table aus und führt eine der actions aus, die als selectable übergeben wurden,
-so stehen innerhalb der Action die der Benutzer ausführt einige Helper Methoden zur Verfügung um die Ausführung zu vereinfachen.
+The method _enhanced_table_selections_action_ takes one hash as parameter and accepts a Block. The optional first parameter hash has the following attributes:
+* redirect_target - The target path or url that is called after the action was executed. This is passed to url_for, hence you can pass any rails like value here. If the parameters of the current action has [ransack](https://github.com/activerecord-hackery/ransack) compatible filters, they are passed to the target. This enables you to have filtered enhanced tables using ransack. If the action is executed, the filtered results keep visible.
 
-Die Methode _enhanced_table_selections_action_ übernimmt einen Block, der wiederum die Parameter __selected_ids__ und __selected_data__ übernimmt.
-Dabei ist __selected_ids__ ein Array von ids die der Benutzer ausgewählt hat und __selected_data__ ein Hash, dessen Schlüssel die ids sind. Die Werte des
-Hashes sind Daten die im DOM unter den data Attribute der Zeile verfügbar waren. Unter anderem auch die ID und der Typ des Objekts.
-Die Methode wird nun den übergebenen Block ausführen und anschließend einen redirect zur index action ausführen.
-Soll der Redirect woanders hin stattfinden, muss dieser als Parameter übergeben werden.
-Beispiel:
+The block given to the method accepts the following parameters:
+* __selected_ids__ - is an array of row ids the user selected in the table.
+* __selected_data__ - is a hash, having the ids as keys and the additional data given by the table as value hash.
+
+If the redirect target is not specified, the index action of the current context will be the target.
+
+The method will now call the given block and after that redirect to the target.
+
 ```
-...
-# POST /somethings/my_custom_selection_action
-def my_custom_selection_action
-  enhanced_table_selections_action do |selected_ids, _selected_data|
-    puts 'hello world and get back to index'
+def ArticlesController < EzOnRails::ResourceController
+  ...
+  # POST /articles/approve
+  def approve
+    enhanced_table_selections_action { redirect_target: articles_path } do |_selected_ids, selected_data|
+      selected_data.values.each do |data|
+        article = Article.find_by(id: selected_data['record_id'])
+        next unless article
+
+        article.update(approved: true)
+      end
+    end
   end
 end
-...
 ```
+As you can see, the previously passed data is now given by the selected data. In this example we do not need the __selected_ids__ of the rows, because we passed the record id as data field, but maybe you will need it for your action.
 
-Um die Daten für die selections direkt zu erhalten existiert die Methode _enhanced_table_selections(params)_ um die Parameter des requests zu interpretieren.
-Die Methode gibt die ausgewählten Elemente als Liste zurück. Diese sollte aber nur nötig sind, wenn die zuvor genannte Methode nicht genommen werden kann.
-
-
-
+If you dont want to use this block method, you can also get the selections by using _enhanced_table_selections(params)_. But we do not recommend this. This method will return the seletced elements as list. But it should only be used if you can not use the previously mentiond method.
