@@ -7,7 +7,7 @@ The following sections describe the usage of some of this partials. Please note 
 If you want to see all partials and manipulate them, you can use the [ezviews generator](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) to eject them. However this is not recommended.
 
 ## Simple tables
-The partial __shared/table__ enables you to show simple tables.
+The partial __ez_on_rails/shared/table__ enables you to show simple tables.
 
 It takes the two parameters __table\_header__ and __table\_rows__:
 * __table\_header__ is an array of strings defining the headers of the table. 
@@ -15,7 +15,7 @@ It takes the two parameters __table\_header__ and __table\_rows__:
 
 Example :
 ```
-render partial: 'shared/table', 
+render partial: 'ez_on_rails/shared/table', 
        locals: {
          table_header: [ "Title", "Created at" ], 
          table_rows: [
@@ -29,7 +29,7 @@ This is a very simple way to show tables without additional functionality. They 
 If you want to have more flexibility like eg. the possibility to select items from the table and process actions on them, have a look at enhanced tables that are described in the next section.
 
 ## Enhanced tables
-The partial __shared/enhanced_table__ shows a table having additional configurable functionality, like actions that can be performed on selected table items.
+The partial __ez_on_rails/shared/enhanced_table__ shows a table having additional configurable functionality, like actions that can be performed on selected table items.
 
 Therefore each item of the table gets a checkbox as first column that makes the items selectable, including a checkbox in the header to select all table items at once.
 
@@ -67,7 +67,7 @@ If you want to use the enhanced_table using a scaffold, you can make use of the 
 
 Lets have a look at an example:
 ```
-render partial: 'shared/enhanced_table', 
+render partial: 'ez_on_rails/shared/enhanced_table', 
        locals: {
          table_header: {
            cols: [
@@ -110,27 +110,36 @@ render partial: 'shared/enhanced_table',
 ```
 
 ### Enhanced table helpers
+There are two helper methods given by the __EzOnRails::EzScaffHelper__ you can use to render lists of records of models that were generated using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff).
+
+* _get_table_headers_ takes the model class as first parameter. The _render_info_ is passed as second parameter and builds the header row for the model list. The third parameter is a hash having additional options for the view. This hash can have the following attributes
+  * print_show: true - prints a header cell of the col that holds the links to the show action of each resource
+  * print_edit: true - prints a header cell of the col that holds the links to the edit action of each resource
+  * print_destroy: true - prints a header cell of the col that holds the links to the destroy action of each resource
+  * print_controls: true - prints the header cells for cols holding the show, edit and destroy links for each resource
+* _get_table_rows_ takes as first parameter the collection of records that should be listed in the table. The second parameter is the render info of the model. The third parameter is a hash having additional options for the view. The hash can have the following attributes:
+  * print_show: true - prints the cell that holds the link to the show action of the resource
+  * print_edit: true - prints the cell that holds the link to the edit action of the resource
+  * print_destroy: true - prints the cell that holds the link to the destroy action of the resource
+  * print_controls: true - prints the cells that hold the links to the show, edit and destroy actions of the resource
+  * search_params: the [ransack](https://github.com/activerecord-hackery/ransack) search params if you use a search form to filter the displayed items in the table. This is passed to the destroy link, hence if the user destroys a record, he will keep the filtered results after the destroy.
+
+```
+render partial: 'ez_on_rails/shared/enhanced_table', 
+       locals: {
+         table_header: get_table_headers(Article, render_info_article, { print_controls: true }),
+         table_rows: get_table_rows(Article.all, render_info_article, { print_controls: true }))
+       }
+```
+
+### Enhanced table actions
 The following part of the readme is written in german. I will translate this in the near future :).
-
-Puh, das war viel Inhalt. Aber keine Sorge, für das alles gibt es natürlich Helper:
-Im Helper __EzOnRails::EzScaffHelper__ gibt es die Helper-Methoden __get\_table\_headers__ und __get\_table\_rows__.
-* _get\_table\_headers_ übernimmt die _render\_info_ einer Resource und baut die Informationen für die erforderliche _table\_header_ Variable automatisch zusammen.
-Die Methode benötigt als zweiten Parameter die aktuellen lokalen Variablen der View, da der Helper auf diese nicht direkt zugreifen kann.
-In diesen Variablen können zusätzlich folgende Werte übergeben werden:
-    * print_show: true - Zeigt hinter jedem Eintrag einen Anzeigen Link, welcher zur show action der Resource führt.
-    * print_edit: true - Zeigt hinter jedem Eintrag einen Bearbeiten Link, welcher zur edit action der Resource führt.
-    * print_destroy: true - Zeigt hinter jedem Eintrag einen Löschen Link, welher zur destroy action der Resource führt.
-    * print_controls: true - Zeigt alle zuvor erwähnten Links
-* _get\_table\_rows_ übernimmt eine Collection von Resourcen. Dabei kann es sich direkt um selektierte Mengen von Models halten. Außerdem werden auch hier die _render\_info_ und lokalen Variablen der View benötigt.
-Die Methode wird automatisch einen Array von Hashes zusammenbauen, wie er von _table\_rows_ benötigt wird.
-
 Für die Selections existiert der Helper __EzOnRails::EzAjaxHelper__ zur interpretation von Parametern die mittels Ajax übermiottelt wurden.
 Dieser wird im __EzOnRails::ResourceController__ eingefügt. Er kann aber auch ohne Resource mittels include genutzt werden.
 Dazu später mehr im Abschnitt __Enhanced Table actions__.
 
 Die Selektierung kann auch über die angabe des selectable vom index_partial heraus geschehen.
 
-### Enhanced table actions
 Wählt der Benutzer eine Reihe von Zeilen aus einer Enhanced Table aus und führt eine der actions aus, die als selectable übergeben wurden,
 so stehen innerhalb der Action die der Benutzer ausführt einige Helper Methoden zur Verfügung um die Ausführung zu vereinfachen.
 
