@@ -112,12 +112,12 @@ render partial: 'ez_on_rails/shared/enhanced_table',
 ### Enhanced table helpers
 There are two helper methods given by the __EzOnRails::EzScaffHelper__ you can use to render lists of records of models that were generated using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff).
 
-* _get_table_headers_ takes the model class as first parameter. The _render_info_ is passed as second parameter and builds the header row for the model list. The third parameter is a hash having additional options for the view. This hash can have the following attributes
+* _get_table_headers_ takes the model class as first parameter. The [render_info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) is passed as second parameter and builds the header row for the model list. The third parameter is a hash having additional options for the view. This hash can have the following attributes
   * print_show: true - prints a header cell of the col that holds the links to the show action of each resource
   * print_edit: true - prints a header cell of the col that holds the links to the edit action of each resource
   * print_destroy: true - prints a header cell of the col that holds the links to the destroy action of each resource
   * print_controls: true - prints the header cells for cols holding the show, edit and destroy links for each resource
-* _get_table_rows_ takes as first parameter the collection of records that should be listed in the table. The second parameter is the render info of the model. The third parameter is a hash having additional options for the view. The hash can have the following attributes:
+* _get_table_rows_ takes as first parameter the collection of records that should be listed in the table. The second parameter is the [render_info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) of the model. The third parameter is a hash having additional options for the view. The hash can have the following attributes:
   * print_show: true - prints the cell that holds the link to the show action of the resource
   * print_edit: true - prints the cell that holds the link to the edit action of the resource
   * print_destroy: true - prints the cell that holds the link to the destroy action of the resource
