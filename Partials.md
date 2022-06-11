@@ -135,7 +135,7 @@ render partial: 'ez_on_rails/shared/enhanced_table',
 The __EzOnRails::EzAjaxHelper__ can be used to implement actions for the enhanced table.
 He is already included in the __EzOnRails::ResourceController__.
 
-If the user selects somr items in an enhanced table and executes an action for this items, there exist some helper methods giving you the necessary information about the executed action.
+If the user selects some items in an enhanced table and executes an action for this items, there exist some helper methods giving you the necessary information about the executed action.
 
 The method _enhanced_table_selections_action_ takes one hash as parameter and accepts a Block. The optional first parameter hash has the following attributes:
 * redirect_target - The target path or url that is called after the action was executed. This is passed to url_for, hence you can pass any rails like value here. If the parameters of the current action has [ransack](https://github.com/activerecord-hackery/ransack) compatible filters, they are passed to the target. This enables you to have filtered enhanced tables using ransack. If the action is executed, the filtered results keep visible.
