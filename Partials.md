@@ -155,7 +155,7 @@ def ArticlesController < EzOnRails::ResourceController
   def approve
     enhanced_table_selections_action({ redirect_target: articles_path }) do |_selected_ids, selected_data|
       selected_data.values.each do |data|
-        article = Article.find_by(id: selected_data['record_id'])
+        article = Article.find_by(id: data['record_id'])
         next unless article
 
         article.update(approved: true)
