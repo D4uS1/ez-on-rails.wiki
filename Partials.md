@@ -4,7 +4,7 @@ For instance, the forms to update or create records that use the [render info](h
 
 The following sections describe the usage of some of this partials. Please note that not all partials are described in detail, because the many of them are used automaticly by the system.
 
-If you want to see all partials and manipulate them, you can use the [ezviews generator](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) to eject them. However this is not recommended.
+If you want to see all partials and manipulate them, you can use the [ezviews generator](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) to eject them. However this is not recommended. This will eg. eject all the partials used by the [layout](https://github.com/D4uS1/ez-on-rails/wiki/Layout), however you are able to just make use of them or change their behavior. Just have a look the layout documentation page if you want to change some appearance of your application or want to implement some custom page that uses modals or something ez-on-rails provides out of the box.
 
 ## Simple tables
 The partial __ez_on_rails/shared/table__ enables you to show simple tables.
