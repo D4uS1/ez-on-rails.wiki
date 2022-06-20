@@ -40,15 +40,18 @@ rails rswag:specs:swaggerize
 
 Now the updated api documentation can be requested by the __/api-docs__ path.
 
-The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
-
 ## API Version
-#### Versionierung
-Beim ausführen von EzApp wird auch ein Initializer kopiert (api.rb).
-In diesem befindet sich die Konstante API_VERSION.
-Diese wird von allen Specs die über EzApi generiert werden verwendet, um die Version des Clients zu überprüfen.
-Wenn diese nicht mit der Koinstante übereinstimmt, wird ein Status 410 zurückgegeben.
-Die Version sollte also immer zwischen Client- und Server konsistent gehalten werden.
+The [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) creates the initializer __config/initializers/api.rb__ that holds the constant __API_VERSION__. This constant holds some string of the api version your api is currently running on.
+
+This version is used by every action to check the current version against the clients requested version.
+If this versions do not match, the request will return the http status code gone (410).
+
+Therefore every api request needs to have the __api-version__ header variable. 
+
+This enables you to prevent clients from calling api actions that were recently changed.
+Your client needs to take care about this and request an application update to be able to request the api again.
+
+The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
 
 ## Search and Filters
 #### Suche
