@@ -120,9 +120,6 @@ You can also add __order__ and __order_direction__ parameters to sort the result
 _page_ is zero based. The first page is zero. _page_size_ is one based. This is the same behavior like on arrays.
 The _order_ direction can be _asc_ or _desc_ and the _order_ field any attribute of your model.
 
-
-The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
-
 ## Authentication
 Ez-on-rails provides two ways to sign into the api, bearer and oauth.
 
