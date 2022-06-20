@@ -17,6 +17,8 @@ Note that all requests to the api are expected to be in JSON format. If you do n
 
 Ez-on-rails has some build in api actions out of the box. Those can eg. return user information or handle direct upload. See the [existing api actions](## Existing API actions) section for details.
 
+You can use the [ez-on-rails-react](https://github.com/D4uS1/ez-on-rails-react) npm package to call your api from a react application. This package provides forms like an registration or login form and  provides some http clients to request your api without pain.
+
 ## OpenAPI Documentation
 The [ezapi generators](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generates entries for your requested endpoints in the openAPI documentation using [rswag](https://github.com/rswag/rswag).
 
