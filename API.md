@@ -122,41 +122,42 @@ The _order_ direction can be _asc_ or _desc_ and the _order_ field any attribute
 The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
 
 ## Authentication
-Ez-on-rails provides two ways to sign into the api, token based and oauth.
-
-The authenication is done by [devise token auth](https://github.com/lynndylanhurley/devise_token_auth).
-
+Ez-on-rails provides two ways to sign into the api, bearer and oauth.
 
 ### Bearer
-Es ist möglich Benutzer in EzOnRails mittels Bearer Tokens zu authentifizieren.
-Dies ist insbesondere dann sinnvoll, wenn eine API existiert, die nur für bestimmte Nutzer zugänglich sein soll.
-Im Gegensatz zu OAuth existiert hier aber kein Workflow für einen Login Prozess.
-Hat man also Beispielsweise eine App und ein Login-Formular direkt in der App, ohne das man zum Login den Benutzer weiterleiten möchte,
-ist Bearer die richtige Wahl.
+The bearer authenication is done by [devise token auth](https://github.com/lynndylanhurley/devise_token_auth).
+However the behavior of device_token_auth to create new tokens on every request is disabled in the __config/device_token_auth.rb__ initializer that was created using the [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp).
 
-### Authentifikation
-Um einen Bearer Tokem zu erhalten muss ein POST Request auf den Pfad __api_user_session_path__ ausgeführt werden. Voll ausgeschrieben ist dieser Pfad __/api/auth/sign_in__.
-Der Request muss im JSON Format geschehen und muss die folgenden Angaben enthalten:
+The bearer authentication does not need some additional work like defining oauth clients. You just need the email and password of the user who wants to sign in.
+
+#### Authentifikation
+To get the bearer token information, you need to call a POST request to __/api/auth/sign_in__.
+The request must be in JSON format and must have the following values:
 * email
 * password
 
-Zurückgegeben wird nun ein Objekt für die folgende Authentifikation.
-Die folgenden Angaben müssen vom Client gespeichert und für den nächsten Request übermittelt werden (im header).
-
+The endpoint returns the authentication information needed by further requests in the headers.
+Those values given by the headers are:
 * uid
 * access-token
 * client
 
-ACHTUNG: Mit jedem Request wird der _access-token__ ausgetauscht. In der Antwort des Requests befindet sich dann der Token für den folgenden Request.
+All three values must be provided by the following requests to authenticate the user for api requests.
 
 ### OAuth
-#### Einrichtung über vorinstallierte OAuth Schnittstellen
-EzOnRails liefert einige OAuth Schnittstellen mit, für die lediglich die Angaben zur Applikation im Initializer 
-angegeben werden müssen.
-Dazu muss in der Datei __config/devise_omniauth.rb__ die jeweilige OAuth Schnittstelle angegeben werden.
-Es ist empfehlenswert die Angaben für die Applikationen über die Raiols credentials abzuspeichern.
+Ez-on-rails provides you with the ability to use existing oauth clients or create your own oauth application.
+The default preinstalled oauth provider is the gitlab provider, it just needs to be activated by following the instructions of the next section.
 
-Beispiel Gitlab:
+#### Usage of the existing oauth applications
+The [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) creates the file __config/initializers/devise_omniauth.rb__.
+This file holds outcommented oauth presets for gitlab and email.
+The gitlab provider is used to authenticate against an oauth application you created on [Gitlab](https://gitlab.com/).
+The email provider is used to authenticate against an own oauth application created via [doorkeeper](https://github.com/doorkeeper-gem/doorkeeper). See the [own oauth provider section](#### Own oauth provider) to see how you can create one.
+
+As you can see in the initializer, we recommend to save the credentials for your applications in the rails credentials store.
+You need to provide them at the defined locations.
+
+Example for Gitlab:
 ```
 Rails.application.config.middleware.use OmniAuth::Builder do
   provider :gitlab,
@@ -166,47 +167,24 @@ Rails.application.config.middleware.use OmniAuth::Builder do
 end
 ```
 
-Die folgenden Anbieter sind vorinstalliert und erfordern abgesehen vom Eintrag keinen weiteren Schritt.
-* Gitlab
+You are free to add other oauth providers than gitlab or doorkeeper. The following sections give you some instructions how to do this.
 
-#### Einrichtung eigener OAuth schnittstellen
-Um einen weiteren Anbieter hinzuzufügen müssen folgende Schritte durchgeführt werden.
+#### Adding other oauth providers
+To add other providers than gitlab or doorkeeper, perform the following steps:
 
-1. Gem installieren: Für die OAuth Implementation wird Devise Omniauth genutzt. 
-Eine Liste der verfügbaren Gems findest du [hier](https://github.com/omniauth/omniauth/wiki/List-of-Strategies).
+1. Search for a gem: The oauth implementation of ez-on-rails uses omniauth of devise. Hence you can find the most gems for oauth providers that uses this implementation [here](https://github.com/omniauth/omniauth/wiki/List-of-Strategies).
+2. Create the oauth application at the provider of your choise. We recommend to save the credentials in the rails credentials store.
+3. Create a new entry in the ____config/devise_omniauth.rb__ file for your new provider.
+4. Optional, depending on your provider: Overwrite the __from_omniauth(auth)__ class method of the User model. This method takes the auth information and creates the user from its information. 
+  * Tip: You can use the (ezuser)[https://github.com/D4uS1/ez-on-rails/wiki/ezuser] generator to eject the user model. Just change the lines you need, but note: You need the provider and uid, otherwise devise_token_auth will not find the created user on authentication.
+  * Another tip: Delete everything else that was generated by the ezuser generator. This keeps everything else available in the ez-on-rails core.
 
-2. Die Applikation beim Anbieter erstellen. (Die Credentials sollten im Rails credentials store abgelegt werden)
-
-3. Im Initializer ____config/devise_omniauth.rb__ den Eintrag für den Anbieter erstellen.
- 
-4. Einen Callback für doe Oauth Schnittstelle einrichten.
-Dazu kannst du den Generator [ezuser](###ezuser) benutzen. Benötigt wird von den erstellten Dateien nur der Controller
-__app/controllers/users/omniauth_callbacks_controller.rb__, alle anderen Dateien können entfernt werden.
-
-Hier musst du den Callback einrichten. Orientier dich dabei am besten an den bereits vorhandenen Callbacks. Wenn du dir unsicher bist und denkst das deine
-Schnittstelle die korrekten Scopes eingetragen hat und die Daten entsprechend liefert, kannst du auch einfach den __default_callback__ in der Klasse verwenden.
-
-Bitte beachte, dass der Beutzer die Datenschutzerklärungen akzeptieren sollte. Aus diesem Grund gibt es im Falle der nicht Existens eines 
-Benutzers im Default Callback eine Weiterleitung zu einem Formular, wo der Benutzer die Erklärung akzeptieren muss. Das solltest du 
-auf jeden Fall in deinem Callback beibehalten.
-
-5. Ggf. Den Link für die Anmeldung iom Login Formular einfügen, alölerdings sollöte das in den Standard Formularen bereits automatisch geschehen.
+Because we want the user to accept the privacy policy of your application, there exists a default redirect after successfull omniauth login to a page the user must accept the policy.
 
 #### Authentifikation
-Nachdem der Benutzer sich eingeloggt hat erhält er einen Token, den er bei den weiteren Requests im Header übergeben muss.
-Im HTTP Header muss dieser Token dann immer übergeben werden mit jedem Request. Das Header Attribut heißt hierbei auch __authorization__.
+After you signed in using oauth, you get an access token that must be passed using the __authorization__ header for further requests.
 
-#### Authentifizierung
-Wenn die API Schnittstelle authentifizierbar sein soll, kann dies über die Option __--authenticable__ angegeben werden.
-In diesem Fall werden im Header für die Requests Informationen zur Authentifikation erwartet.
-Dieses wird in den integrationstests automatisch berücksichtigt.
-__authenticable__ kann dabei den Wert __bearer__ oder __oauth__ haben, je nachdem für welche Methode der API Authentification man sich entscheidet.
-
-```
-rails generate ez_on_rails:ezapi Human --resource Human --authenticable bearer
-```
-
-### Eigener OAuth Provider
+#### Own oauth provider
 EzOnRails liefert  für den API Zugriff einen Oauth Provider mit (über doorkeeper).
 Für die OAuth Zugriffe müssen die entsprechenden Applikationen angelegt werden.
 Dies geschieht über den Aufruf der Applikationsseite unter __oauth/applications__.
