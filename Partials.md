@@ -6,6 +6,10 @@ The following sections describe the usage of some of this partials. Please note 
 
 If you want to see all partials and manipulate them, you can use the [ezviews generator](https://github.com/D4uS1/ez-on-rails/wiki/ezviews) to eject them. However this is not recommended. This will eg. eject all the partials used by the [layout](https://github.com/D4uS1/ez-on-rails/wiki/Layout), however you are able to just make use of them or change their behavior. Just have a look the layout documentation page if you want to change some appearance of your application or want to implement some custom page that uses modals or something ez-on-rails provides out of the box.
 
+Note that some of the core partials are also defined on the [layout page](https://github.com/D4uS1/ez-on-rails/wiki/Layout), because some of them can also be used for custom pages but are also configurable over instance variables or settings.
+
+This page provides the partials you can use that are not part of the layout, meaning being not visible on the whole page or can not be accessed using helpers.
+
 ## Simple tables
 The partial __ez_on_rails/shared/table__ enables you to show simple tables.
 
