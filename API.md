@@ -15,22 +15,32 @@ The [authentication](## Authentication) sections shows the ways to authenticate 
 
 Note that all requests to the api are expected to be in JSON format. If you do not pass the header __'ACCEPT': 'application/json'__ your request will be not accepted using the not acceptable http response (406).
 
-
-The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
+Ez-on-rails has some build in api actions out of the box. Those can eg. return user information or handle direct upload. See the [existing api actions](## Existing API actions) section for details.
 
 ## OpenAPI Documentation
-#### API Dokumentation erstellen
-Durch die Generierung der API mittels des soeben gezeigten Befehls wird ein integrationstest erstellt.
-Über diesen kann über folgenden Befehl eine Dokumentation generiert werden:
+The [ezapi generators](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generates entries for your requested endpoints in the openAPI documentation using [rswag](https://github.com/rswag/rswag).
+
+To change the documentation, you need to change the integration spec file that was generated using the api generator.
+Refer to the [rswag](https://github.com/rswag/rswag) documentation for detailed information about its DSL and how to change them.
+
+If you generated a REST endpoint for some resource, the ezapi generator created two schema entries in the __spec/swagger_helper.rb__ file. Those schemas are used inside the integration spec to generate the parameters and results documentation.
+* The generated __<ResourceName>Properties__ schema holds all properties except the id, created_at, updated_at and owner of the model. This is used to describe eg. update and create parameters.
+* The __<ResourceName>__ schema inherits from the properties schema and adds the  excluded fields by adding all from the __EzOnRailsRecord__ schema
+
+Beside the __EzOnRailsRecord__ schema, that holds id, created_at, updated_at and owner properties, there are two other schemas you should know about:
+* The __RailsFileBlob__ schema is used for direct uploading files
+* The __UserProfile__ schema is used for the existing api actions for the own user management, see [existing api actions](## Existing API actions) for details
+
+The ezapi last step is updating the openAPI spec.
+If you changed something or want to regenerate the openAPI, you have to call:
 
 ```
 rails rswag:specs:swaggerize
 ```
 
-Die Dokumentation kann über '/api-docs' erreicht werden. 
-Angepasst werden sollte diese über die Integrationstest, da mit jedem Ausführung des soeben genannten Befehls die Doku aus
-dieser aktualisiert wird.
-Weitere Infos sollten der Github Seite von [rswag](https://github.com/rswag/rswag) entnommtn werden.
+Now the updated api documentation can be requested by the __/api-docs__ path.
+
+The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
 
 ## API Version
 #### Versionierung
@@ -198,6 +208,6 @@ Providers ez_on_rails angelegt wird.
 Des weiteren findet wie üblich der Tokenaustausch statt.
 
 
-
+## Existing API actions
 
 
