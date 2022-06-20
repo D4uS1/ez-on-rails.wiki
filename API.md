@@ -187,46 +187,48 @@ Because we want the user to accept the privacy policy of your application, there
 After you signed in using oauth, you get an access token that must be passed using the __authorization__ header for further requests.
 
 #### Own oauth provider
-EzOnRails liefert  für den API Zugriff einen Oauth Provider mit (über doorkeeper).
-Für die OAuth Zugriffe müssen die entsprechenden Applikationen angelegt werden.
-Dies geschieht über den Aufruf der Applikationsseite unter __oauth/applications__.
+Ez-on-rails uses [dorrkeeper](https://github.com/doorkeeper-gem/doorkeeper) to provide the ability to create own oauth applications.
+If you call the path __oauth/applications__ as super admin, you are able to create your applications here.
 
-Man muss als Administrator eingeloggt sein um die Applikationen einzutragen.
-Als Callback Url muss der der Pfad __omniauth/email/callback__ angegeben werden.
+The callback value of your application must be ____omniauth/email/callback__
 
-Anschließend müssen die nach der Erstellung angezeigten Angaben in den credentials hinterlegt werden.
+After you created your application and defined the correct callback, you must comment out the __email__ provider that is provided in the __config/initializers/devise_omniauth.rb__ file. This file was created by the ezapp generator.
+As you can see here, you need to define the credentials of your previously defined application.
+We recomment to add those credentials to the rails credentials store.
+Hence your entry should look something like that:
 
-```EDITOR=vim rails credentials:edit```
-
-dort eintragen:
 ```
-...
-omniauth:
-  ez_on_rails: 
-    uid: [DIE ANGEZEIGTE UID AUS DEN APPLIKATOIONEN]
-    secret: [DAS ANGEZEIGTE SECRET AUS DEN APPLIKATIONEN]
-...
-```
-
-Nun muss in der __config/initializes/devise_omniauth.rb__ folgender Eintrag erstellt werden (Im Default ist dieser bereits vorhanden und
-muss nur auskommentiert werden.)
-```
-...
- provider :email,
+Rails.application.config.middleware.use OmniAuth::Builder do
+  ...
+  provider :email,
            Rails.application.credentials.omniauth[:email][:uid],
            Rails.application.credentials.omniauth[:email][:secret],
-          scope: 'profile email'
-...
+           scope: 'profile email'
+end
 ```
 
-Die Authentifikation erfolgt nun über den Pfad __api/auth/email__.
+You can now authenticate by calling the path __api/auth/email__.
 
-Der Provider heißt wegen devise_token_auth email. Das hängt damit zusammen, dasss wir nicht wollen, das nach dem Einloggen ein neuer Benutzer mit der Info des 
-Providers ez_on_rails angelegt wird.
-
-Des weiteren findet wie üblich der Tokenaustausch statt.
-
+The provider is called email, because we do not want some new user being created if you make use of your own provider.
 
 ## Existing API actions
+### POST /api/active_storage/blobs/create_direct_upload
+This action can be used to create direct uploads from your api. Rails provides a javascript package to make those direct uploads to work.
+This action was implemented to prevent the direct upload from being public. Read the [active storage endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints) article for more details.
+
+### DELETE /api/active_storage/blobs/:signed_id
+This action can be used to delete file blobs from your api.
+This action was implemented to prevent the direct upload from being public. Read the [active storage endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints) article for more details.
+
+### GET /api/users/me
+This action provides an endpoint to receive the own user information.
+Can be used by user editing forms.
+Please read the openAPI documentation of the application for details.
+
+### PUT /api/users/me
+This action provides an endpoint to update the own user information.
+Can be used by user editing forms.
+Please read the openAPI documentation of the application for details.
+
 
 
