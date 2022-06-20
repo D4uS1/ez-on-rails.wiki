@@ -30,6 +30,7 @@ If you generated a REST endpoint for some resource, the ezapi generator created 
 Beside the __EzOnRailsRecord__ schema, that holds id, created_at, updated_at and owner properties, there are two other schemas you should know about:
 * The __RailsFileBlob__ schema is used for direct uploading files
 * The __UserProfile__ schema is used for the existing api actions for the own user management, see [existing api actions](## Existing API actions) for details
+* The __SearchFilter__ and __SearchFilterComposition__ schemas are used for search actions, see [search and filters](## Search and Filters) for details
 
 The ezapi last step is updating the openAPI spec.
 If you changed something or want to regenerate the openAPI, you have to call:
@@ -51,39 +52,74 @@ Therefore every api request needs to have the __api-version__ header variable.
 This enables you to prevent clients from calling api actions that were recently changed.
 Your client needs to take care about this and request an application update to be able to request the api again.
 
-The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
-
 ## Search and Filters
-#### Suche
-Wenn man eine Schnittstelle für eine Resource über ezapi erstellt, bekommt man einen Endpunkt für eine Suche.
-Out of the box kann hier eine Suche ausgeführt werden, um eine Menge von Records zu erhalten, die einem gewünschten
-Filterkriterium entsprechen.
-Die Filter werden (wenn noch nicht vorhanden) im __spec/swagger_helper.rb__ in den Schemas _SearchFilter_ und _SearchFilterComposition_
-definiert. Grob gesagt kann ein Filter beliebig kombiniert werden aus diesen beiden Schemas.
-Beispiel: 
-```
-filter: { field: 'name', operator: 'contains', value: 'ez' }
-filter: { logic: 'and', filters: [{ field: 'name', operator: 'contains', value: 'ez' }, { field: 'id', operator: 'gt', value: '1' }]
-```
-Die Filter können beliebig verschachtelt werden. 
+If you generated some api endpoints using the [ezapi generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) that targets a resource you previously generated using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) (using the --resource <ResourceName> argument), a search action will be created beside the default REST actions.
 
-Die Suche geschieht über das Gem [scoped_search](https://github.com/wvanbergen/scoped_search).
-Die erlaubten Suchschlüssel werden aus den Datenbankspalten zusammengesetzt.
-Wenn man mit ezscaff ein Model generiert hat, findet man dort die Zeile:
+This search action enables you to request a set of records matching a passed filter.
+
+The schemas _SearchFilter_ and _SearchFilterComposition_ describing the filters for the openAPI spec are generated in the __spec/swagger_helper.rb__ file. Those schemas are used for the openAPI search endpoint documentation.
+
+You can search for values directly, by passing the __filter__ parameter that holds something like the following example:
+```
+filter: { 
+  field: 'name', 
+  operator: 'contains', 
+  value: 'development' 
+}
+```
+This will return all records of your target REST endpoint that names contain the value 'development'.
+
+The __field__ parameter holds the name of the field the __operator__ should be applied to with the specified __value__. The following operators are possible:
+* eq - equals
+* neq - equals not operator
+* isnull - is null
+* isnotnull - is not null
+* lt - less than 
+* lte - less than or equal
+* gt - greater than
+* gte - greater than or equal
+* contains - contains
+* doesnotcontain - does not contain
+* isempty - is empty
+* isnotempty - is not empty
+
+You can also combine filters, for example:
+```
+filter: { 
+  logic: 'and', 
+  filters: [
+    { 
+      field: 'name', 
+      operator: 'contains', 
+      value: 'development' 
+    }, 
+    { 
+      field: 'created_at', 
+      operator: 'gt', 
+      value: '2022-01-01' 
+    }
+  ]
+```
+This will return all records of your target REST endpoint that names contain the value 'development' that were created after 2022-01-01. 
+
+The __logic__ parameter can connect the filters using _and_ or _or_.
+
+The search is executed using the [scoped_search](https://github.com/wvanbergen/scoped_search).
+The allowed searchable fields are all fields of your model.
+Those are defined by the following line of code you can find in your generated model class:
 ```
   scoped_search on: self::search_keys
 ```
+If you want to change the searchable fields, you must overwrite the class method __search_keys__ or provide the fields on your own.
+You can also make use of everything you need to change the behavior of your search. Just refer to the [scoped_search](https://github.com/wvanbergen/scoped_search) documentation to see whats possible.
 
-Die Methode __search_keys__ ist Teil des __EzOnRails::ApplicationRecord__ und gibt einfach alle Datenbankspalten des Recods zurück.
-Wenn bestimmte Felder nicht erlaubt sein sollen oder gar andere hinzukommen sollen, sollte diese Zeile angepasst werden.
+Tipp: Beside the filter parameter, you can also pass __page__ and __page_size__ to the default search actions to paginate the results.
+You can also add __order__ and __order_direction__ parameters to sort the results.
+_page_ is zero based. The first page is zero. _page_size_ is one based. This is the same behavior like on arrays.
+The _order_ direction can be _asc_ or _desc_ and the _order_ field any attribute of your model.
 
-Es ist auch möglich mit scoped_search in Relationen zu suchen.
-Sollte mehr nötig sein, als nach den Standardattributen zu filtern, sollte die Dokumentation von scoped_search konsultiert werden.
 
-Der Standard-Such Action kann übrigens auch __page__ und __page_size__ für eine pagination mitgegeben werden. 
-Außerdem kann über __order__ und __order_direction__ eine Sortierung vorgenommen werden.
-Die page ist 0 indiziert, page_size gibt aber die Anzahl an Seiten 1 indiziert an (wie bei Arrays).
-
+The following part of the documentation is written in german and partially not up to date. I will update the parts in the near future.
 
 ## Authentication
 Ez-on-rails provides two ways to sign into the api, token based and oauth.
