@@ -55,7 +55,7 @@ class ArticlesController < EzOnRails::ResourceController
 end
 ```
 
-### Breadcrumbs
+## Breadcrumbs
 Ez-on-rails uses [loaf](https://github.com/piotrmurach/loaf) to show breadcrumbs.
 The partial _shared/breadcrumbs.html.erb_ is included by the layout, hence if you define breadcrumbs, they will be rendered.
 
