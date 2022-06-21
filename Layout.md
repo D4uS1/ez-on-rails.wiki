@@ -123,6 +123,21 @@ They can be created and shown using helper methods.
 
 The modals are rendered in the partials __shared/modals/modal__, __shared/modals/ok__, __shared/modals/yes_no__ and _shared/modals/model_form_. If you want to change their appearance, you need to eject them by using [ezviews](https://github.com/D4uS1/ez-on-rails/wiki/ezviews), like with every other partial. But note, this is not necessary to use the modals.
 
+If you want to use a modal, you have to call one of the helpers that is defined in the next subsections.
+But note, those helpers only render the modal that is invisible at render time.
+To call the modal, you need either javascript or html buttons that interact with the modal.
+Since we use [bootstrap](https://getbootstrap.com/), one example would be something like that:
+```
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal_id">
+  show modal
+</button>
+```
+The id that is used here is passed to the modal creation dialoges.
+And of course you don't need to render this yourself. Ez-on-rails provides a helper that can handle this for you:
+```
+= target_modal_button('show modal', 'modal_id')
+```
+
 ### Yes-No Modal
 ```
 = modal_yes_no 'Question', 
@@ -179,52 +194,57 @@ The id parameter is optional.
 ### Custom Modal
 ```
 = modal 'Custom modal', 
-        'Hello', 
-        [{buttons}]
+        'Custom modal content', 
+        [{
+           id: 'first_button',
+           label: 'First button',
+           type: 'primary',
+           method: 'get',
+           target_link: 'https//some-url'
+        },{\
+          id: 'second_button',
+           label: 'Second button',
+           type: 'secondary',
+           method: 'post',
+           target_link: 'https//some-url'
+        }],
+        {\
+          id: 'custom_modal'
+        }
 ```
+This renders a modal with custom buttons in the footer.
 
-Dieses Beispiel ist ein model_form zum erstellen oder Bearbeiten eines ActiveRecords in einem Dialog.
+* The first parameter is the title of the modal
+* The second Parameter is the modal content (This can also be HTML).
+* The third parameter is an array of hashes, that define the buttons. Each button has the following parameters:
+  * :id - The id of the button that can be used to interact in javascript
+  * :label - The label shown on the button
+  * :type - The [bootstrap](https://getbootstrap.com/) type for design, like primary or secondary
+  * :method - :get, :post, ... the http method the target (if given) is requested with
+  * :target - link_to compatible target (optional)
+* the fourth parameter is a named options hash, holding the optional id of the modal, that can be used to interact with the modal in javascript.
 
-Das vierte Beispiel ist ein benutzerdefinierter modaler Dialog.
-Der erste Parameter ist hier der Titel, der zweite der Inhalt und der dritte ein Array von Buttons.
-Die Buttons sind Hashes mit Button Informationen.
-Diese müssen / können beinhalten:
-* :id die ID des Buttons.
-* :label der angezeigte Titel.
-* :type der Bootstrap Typ, normalerweise primary oder secondary.
-+ :method :get, :post, ... wenn ein target übergenen wurde
-* :target link_to kompatibles Ziel.
+## Hide parts of the layout
+The [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) creates the file __helpers/ez_on_rails/layout_toggle_helper.rb__.
+In this file you are able to disable some parts of the layout, by just changing the return type of the methods to false.
 
-WICHTIG: Die Helper binden die Buttons nur in der View ein. Um sie aufzurufen kann entweder JavaScript oder 
-Bootstrap HTML benutzt werden.
-Beispiel:
-```
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#frage">
-  Anzeigen
-</button>
-```
-Natürlich gibt es dafür auch einen Helper.
-```
-= target_modal_button('Modal aufrufen', 'modal_id')
-```
-Beim Klick auf den Button wird der Dialog nun angezeigt.
-data-target definiert hier die ID des Dialogs.
-Die default IDs, falls sie nicht angegeben werden sind ok oder yes_no.
+The following methods are available here:
+* show_privacy_policy?
+* show_contact_form?
+* show_locale_switch?
 
+## Small appearance changes
+Der [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) creates the file __helpers/ez_on_rails/layout_helper.rb__.
+This file provides a module with methods you can change the appearance of the application.
+The following methods are available here:
+* header_background_color
+* header_text_color
+* footer_background_color
+* footer_text_color
 
-### Teile des Layouts ausblenden
-Der ezapp Generator erstellt eine Datei __helpers/ez_on_rails/layout_toggle_helper.rb__.
-Über das hier befindliche Modul können Teile des Layouts ausgeblendet werden, indem die Rückgabewerte der entsprechenden
-Methoden geändert werden.
-
-### Designanpassungen
-Der ezapp Generator erstellt eine Datei __helpers/ez_on_rails/layout_helper.rb__.
-Die Rückgabewerte der hier vorhandenen Methoden bestimmen Teile des Designs wie Beispielswiese
-die Farbgebung. Diese können hier angepasst werden.
-
-### Logo Ausblenden oder ändern
-Das Logo ist Optional. Man kann es also einfach entfernen wenn man möchte.
-Das Logo kann auch einfach ersetzt werden wenn man möchte.
-
+## Change or hide the logo
+The logo on the top left corner is copied to your assets during the [ezapp generator](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) execution.
+Just delete it to hide the logo.
+You can also just change it.
 
 
