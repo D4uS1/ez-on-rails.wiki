@@ -103,10 +103,9 @@ class ArticlesController < EzOnRails::ResourceController
 end
 ```
 
-## Rechte und Linke sidebar benutzen
-Das Standard-Layout hat 3 Inhaltsbereiche. Eine linke Sidebar, den Hauptbereich und eine rechte Sidebar.
-Der Hauptbereich wird wie üblich direkt über die views gerendert.
-Wenn etwas in den anderen Bereichen angezeigt werden soll, kann dies mittels __content\_for__ geschehen.
+## Left and right sidebar
+The layout is able to display content beside the main area. 
+You can use __content_for__ and show something on the left or right sidebar.
 
 ```
 - content_for :sidebar_left
@@ -117,44 +116,74 @@ Wenn etwas in den anderen Bereichen angezeigt werden soll, kann dies mittels __c
 - content_for :siedbar_right
   = render partial: 'shared/something_right'
 ```
-Wenn die linke oder die Rechte sidebar nicht übergeben werden, werden diese auch nicht dargestellt, sodass mehr Platz für den
-Hauptinhalt bleibt. Sollte dieses Verhalten nicht gewünscht sein, muss das Layout angepasst werden.
 
-The following parts of the article are written in german. I will translate them soon.
+## Modals and Dialogs
+Ez-on-rails provides the ability to show dialogs and modals.
+They can be created and shown using helper methods.
 
-## Modals (Dialoge)
-EzOnRails liefert die Möglichkeit Dialoge im Bootstrap Design (Modals) mit Helpern anzuzeigen.
-Die Modals sind in den Partials __shared/modals/\_modal__, __shared/modals/\_ok__ und __shared/modasl/\_yes_no__.
-Außerdem gibt es das Modal _shared/modals/\_model\_form_, welches ermöglicht ein Formular für eine Resource in einem Dialog anzuzeigen.
+The modals are rendered in the partials __shared/modals/modal__, __shared/modals/ok__, __shared/modals/yes_no__ and _shared/modals/model_form_. If you want to change their appearance, you need to eject them by using [ezviews](https://github.com/D4uS1/ez-on-rails/wiki/ezviews), like with every other partial. But note, this is not necessary to use the modals.
 
-Sie sollten aber eher über die Helper aufgerufen werden.
+### Yes-No Modal
 ```
-= modal_yes_no 'Frage', 'Ist das nicht schön einfach?', 'http://yes.com', label_yes: 'Ohja', label_no: 'Naja'
-= modal_ok 'Hinweis', 'Cooler Hinweis!', 'http://ok.com', label_ok: 'Okay'
-= modal_model_form('Test erstellen',
-                      {
-                        render_info: render_info_test,
-                        obj: Test.new
-                      },
-                      {
-                        id: 'test_form'
-                      }
-                      )
-= modal 'Benutzerdefiniert', 'HaaTeeEmmEll', [{buttons}]
-
+= modal_yes_no 'Question', 
+               'Isn't that too ez?', 
+               'https://some-target-link',
+               label_yes: 'Ou yes', 
+               label_no: 'Nononononono',
+               id: 'yes_no'
 ```
-Das erste Beispiel zeigt einen Ja-Nein Dialog.
-Dabei ist der erste Parameter der Titel des Dialogs und  der zweite der Inhalt (kann auch HTML sein).
-Der dritte Parameter definiert ein Ziel, welches angesteuert wird, wenn der Ja Knopf gedrückt wird.
-Dieses Ziel kann jede Art von Link sein, die rails link_to Helper auch versteht.
-Danach folgt die ID. Über die ID kann der Dialog oder dessen Buttons im JavaScript angesprochen werden.
-Die Buttons haben die id #{id}_button_yes und #{id}_button_no. Anschließend folgen die Titel der Buttons für
-Ja und Nein.
-Bis auf den Titel und den Inhalt sind alle Parameter optional.
+This example shows a yes-no dialoge if the modal is activated.
+* The first parameter here is the title of the dialogue.
+* The second parameter is the content of the modal (this can also be HTML).
+* The third parameter defines a target that is called if the yes button is clicked. This can be anything the rails link_to helper can process.
+* The fourth parameter is named and contains the label for the yes and no buttons and the id of the modal that can be used to access it in javascript. The id is also needed if you use multiple modals on one page.
+Hint: The buttons has the ids #{id}_button_yes und #{id}_button_no.
 
-Das zweite Beispiel ist ein OK Hinweis nach dem gleichen Schema wie zuvor.
+Every parameter except the title and content are optional. You also do not need to pass a target link, if you eg. want to make use of the onclick events in javascript.
 
-Das dritte Beispiel ist ein model_form zum erstellen oder Bearbeiten eines ActiveRecords in einem Dialog.
+### OK Modal
+```
+= modal_ok 'Hint', 
+           'Cool Hint!', 
+           'https://some-target-link', 
+           label_ok: 'Okay',
+           id: 'ok_modal'
+```
+This shows an ok hint.
+* The first parameter is the title of the modal.
+* The second parameter describes the content. This can also be HTML.
+* The third parameter describes the target that is called if the user clicks the ok button. This can be anything the link_to method of rails can process.
+* The last parameter is named and hold the label of the ok button and the id of the modal. The id is used to identify the model in javascript.
+Hint: The button has the id #{id}_button_ok.
+
+Every parameter except the Title and the content are optional.
+
+### Model form modal
+```
+= modal_model_form('Create Tag',
+                   {
+                     render_info: render_info_tag,
+                     obj: Tag.new\
+                   },
+                   {\
+                     id: 'tag_form'
+                   })
+```
+This renders a model form to edit or create records like you know it from the (render info)[https://github.com/D4uS1/ez-on-rails/wiki/Render-Info].
+* The first parameter is the title of the modal
+* The second parameter is named and needs the render info that should be rendered and the initial object of the form
+* The third parameter is also named and takes the id of the modal, that can be used in javascript for interactions
+
+The id parameter is optional.
+
+### Custom Modal
+```
+= modal 'Custom modal', 
+        'Hello', 
+        [{buttons}]
+```
+
+Dieses Beispiel ist ein model_form zum erstellen oder Bearbeiten eines ActiveRecords in einem Dialog.
 
 Das vierte Beispiel ist ein benutzerdefinierter modaler Dialog.
 Der erste Parameter ist hier der Titel, der zweite der Inhalt und der dritte ein Array von Buttons.
