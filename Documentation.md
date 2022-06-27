@@ -40,4 +40,4 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Active Storage Endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints)
 
 ## Tipps and tricks
-#
+# [Nested Breadcrumb Structure](https://github.com/D4uS1/ez-on-rails/wiki/Nested-Bradcrumb-Structure)
