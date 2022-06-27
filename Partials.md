@@ -171,3 +171,69 @@ end
 As you can see, the previously passed data is now given by the selected data. In this example we do not need the __selected_ids__ of the rows, because we passed the record id as data field, but maybe you will need it for your action.
 
 If you dont want to use this block method, you can also get the selections by using _enhanced_table_selections(params)_. But we do not recommend this. This method will return the seletced elements as list. But it should only be used if you can not use the previously mentiond method.
+
+## Search form
+The partial __shared/search_form__ renders a form to search for records. The form is built from the [render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) of a model.
+
+The search form is included in the index action of a scaffold that was generated using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) by default. But if you want to use the partial in some other location, you have to mention about some things:
+
+1. You need a POST and GET action that is needed by the search. This action are called on submit and rendering the search form.  For example:
+```
+resources :articles do
+  collection do
+    match 'search' => 'some_resource#search', via: [:get, :post], as: :search
+  end
+end
+```
+
+2. The controller action needs to execute the search. You need to call the [ransack](https://github.com/activerecord-hackery/ransack) method on the model and pass the __q__ param to filter the records by the search. For example:
+```
+...
+# POST | GET search
+def search
+  @queue_obj = Article.ransack(params[:q])
+  @obj_class = Article
+  @resource_objs = @queue_obj.result
+end
+...
+```
+Note: The partial needs the @obj_class and @queue_obj variables.
+
+3. Call the search partial in the view and pass the variables given by the controller. For Example:
+```
+= render partial: 'shared/search_form', locals: {\
+         queue_obj: @queue_obj,
+         obj_class: @obj_class,
+         render_info: render_info_article,
+         print_details_tag: :true\
+```
+
+If you pass the __print_details_tag__ option, the search form will be rendered in a details and summary html tag, hence it is expandable. If you pass :open instead of true here, the details tag will be opened as default.
+
+You can as usual pass the __:search_form__ options in the [render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) as described.
+For example:
+
+```
+...
+def render_info_article
+  {
+    name: {
+      label: 'Name',
+      search_method: :eq
+    },
+    content: {
+      label: 'Content',
+      hide: [:search_form]
+    }
+    ...
+  }
+end
+...
+```
+
+The functions that render the search fields are implemented in the __search_form_helper__. If you want to change them, you need to eject using the [ezhelpers generator](https://github.com/D4uS1/ez-on-rails/wiki/ezhelpers).
+
+The methods here do not take the form object itself as data argument. The data argument is a hash having the values __:obj\_class__ und __:form__, where __:obj_class__ is the class of the model to search on and __:form__ is the form builder you can render the field with.
+
+As you can see in the example above, you can change the default search method used for the field. Normally the default method is __cont__, meaining __contains__. You can use any type that is available via [ransack](https://github.com/activerecord-hackery/ransack).
+
