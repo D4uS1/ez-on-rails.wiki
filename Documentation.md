@@ -39,6 +39,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 ## Additional features
 * [Active Storage Endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints)
 * [Taggable Associations](https://github.com/D4uS1/ez-on-rails/wiki/Taggable-Associations)
+* [I18n](https://github.com/D4uS1/ez-on-rails/wiki/I18n)
 
 ## Tipps and tricks
 * [Nested Breadcrumb Structure](https://github.com/D4uS1/ez-on-rails/wiki/Nested-Bradcrumb-Structure)
