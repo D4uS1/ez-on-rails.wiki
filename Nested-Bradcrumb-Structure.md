@@ -1,4 +1,4 @@
-# Bradcrumb Structure
+# Nested Bradcrumb Structure
 As described in [layout](https://github.com/D4uS1/ez-on-rails/wiki/layout) ez-on-rails uses [load](https://github.com/piotrmurach/loaf) to render breadcrumbs.
 
 Loaf uses a __breadcrumb__ hook to define the breadcrumbs for controllers and actions.
