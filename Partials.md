@@ -215,19 +215,19 @@ For example:
 
 ```
 ...
-def render_info_article
-  {
-    name: {
-      label: 'Name',
-      search_method: :eq
-    },
-    content: {
-      label: 'Content',
-      hide: [:search_form]
+  def render_info_article
+    {
+      name: {
+        label: 'Name',
+        search_method: :eq
+      },
+      content: {
+        label: 'Content',
+        hide: [:search_form]
+      }
+      ...
     }
-    ...
-  }
-end
+  end
 ...
 ```
 
