@@ -18,7 +18,7 @@ Those are the new available endpoints for uploading and destroying active storag
 
 The access is restricted using the [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System). Hence you just need to create the corresponding group accesses. The ezapp generator creates entries to restrict the access to members that must be signed in to your application. You are free to change those entry in the __db/seeds.rb__ file.
 
-## Example Javascript Call 
+## Example JavaScript Call 
 If you use the [active storage direct upload package](https://www.npmjs.com/package/@rails/activestorage) you can use the new endpoints to authenticate against using the following example:
  
 ```
