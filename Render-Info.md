@@ -600,4 +600,33 @@ end
 ```
 
 # Custom renderer
+If you eject the helpers using the [ezhelpers generator](https://github.com/D4uS1/ez-on-rails/wiki/ezhelpers) you can see that all files having the rendering methods are located in the folder __helper/ez_on_rails/ez_scaff/__.
+
+As you can see, those helpers are named like the keywords you can use in the render info to eg. hide fields or do some other stuff.
+For instance, if you want to define a custom render for the index action or hide a field in the index action, the behavior of the rendering method in the __index_helper.rb__ will be overriden.
+
+The helpers has methods for every type implemented. The methods are named following the convention:
+```
+render_<attribute_type>_<target>(data, attribute_key, attribute_render_info)
+```
+
+Hence the method __render_boolean_index__ will render boolean fields on the index targets. 
+The data depends on the target. This is for instance the form builder in case of the model_form target, but is the record in case of the index or show target.
+
+The partials using the render info will try to identify the type of the attribute and call the method belonging to the current type and target. If the method does not exist, the method __render_default_<target>__ will be called.
+
+You can make use of this principle to define your own target renderers.
+
+If you define your own helper file here and take care of the convention, you can use your custom target renderer in the render info.
+
+If you want to use your new renderer in some view, you just have to call:
+
+```
+render_attribute(:<target>, data, attribute_key, attribute_render_info)
+```
+The data you pass here will be passed to the render methods of your target renderer. The attribute_key is the name of the attribute and the attribute_render_info is the attributes hash in the render info of the model.
+
+You can also define the methode __filter_attributes_<target>!(obj_class, render_info)__. But note that you must use this method on your own in your partial before rendering. 
+
+ 
 
