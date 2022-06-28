@@ -110,7 +110,6 @@ def render_info_article
 end
 ```
 
-
 ## Hide attributes
 Attributes can be hidden in any view. Just pass an array with the views names where you dont want the attribute to be shown. 
 
@@ -246,7 +245,9 @@ end
 ```
 The most needed basic option here is the __label_nethod__. This defines the attribute name of the associated model that is used to show the current relation. For instance this could be the username, hence you don't have to select an associated user using its id.
 
-__separator__ is used to define how has_many relations are seperated in the views in the index und show actions.
+__separator__ is used to define how has_many relations are seperated in the views in the index und show actions. This works also for active storage attachments.
+
+__max_count__ is used to define the maximum number of records shown in the list and show actions without a details tag. If this limit is reached, a summary and details tag will be rendered to expand the view to show all records of the relation. If this is not passed, the default  value 3 will be considered. To show all records without limitation, pass :all here. This works also for active storage attachments.
 
 __hide\_link\_to__  can be used to prevent the association from being rendered with a hyperlink to its show page. Per default all associations are rendered with those hyperlinks.
 
@@ -255,7 +256,6 @@ __url_for__ overwrites the hyperlink targets to the records show pages. This can
 __render\_as\__ gives the ability to change the render behavior for edit views. 
 This can be :check_boxes, :radio_buttons, :select oder :combobox. 
 If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
-
 
 ## Active storage attachments
 Active storage attachments should be rendered using a dropzone to upload fields as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
