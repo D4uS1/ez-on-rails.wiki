@@ -45,3 +45,6 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 ## Tipps and tricks
 * [Nested Breadcrumb Structure](https://github.com/D4uS1/ez-on-rails/wiki/Nested-Bradcrumb-Structure)
 * [Change scaffold redirects](https://github.com/D4uS1/ez-on-rails/wiki/Change-scaffold-redirects)
+
+## Hints and Remarks
+* [CSRF and Ajax Requests](https://github.com/D4uS1/ez-on-rails/wiki/CSRF-and-Ajax-Requests)
