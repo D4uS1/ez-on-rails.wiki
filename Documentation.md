@@ -50,3 +50,4 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 
 ## Hints and Remarks
 * [CSRF and Ajax Requests](https://github.com/D4uS1/ez-on-rails/wiki/CSRF-and-Ajax-Requests)
+* [Parameter resolutions in controllers](https://github.com/D4uS1/ez-on-rails/wiki/Parameter-resolutions-in-controllers)
