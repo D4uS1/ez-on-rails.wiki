@@ -1,4 +1,4 @@
-### Namespace symbol resolutions in controllers
+# Parameter resolutions in controllers
 Ez-on-rails will try to resolve symbols to namespaced resources using its namespaced prefixes.
 If those are not found, the default variant without namespaces will be resolved.
 
