@@ -1,5 +1,5 @@
 # Partials
-Ez-on-rails provides a set of partials you can use to render several reusable things in the backend.
+Ez-on-rails shows a set of partials and some tweaks you can use to render several reusable things in the backend.
 For instance, the forms to update or create records that use the [render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) make use of the __shared/model_form__ partial.
 
 The following sections describe the usage of some of this partials. Please note that not all partials are described in detail, because the many of them are used automaticly by the system.
@@ -236,4 +236,25 @@ The functions that render the search fields are implemented in the __search_form
 The methods here do not take the form object itself as data argument. The data argument is a hash having the values __:obj\_class__ und __:form__, where __:obj_class__ is the class of the model to search on and __:form__ is the form builder you can render the field with.
 
 As you can see in the example above, you can change the default search method used for the field. Normally the default method is __cont__, meaining __contains__. You can use any type that is available via [ransack](https://github.com/activerecord-hackery/ransack).
+
+
+## Append content to model_form and form partials
+The partials __shared/_form__ and __shared/model_form__ take an optional parameter __:behind_submit__. This parameter enables you to append content behind the formular without the need to copy the partials content.
+
+The parameter can either be a Proc or some other renderable value.
+
+If you pass a proc, the form builder will be given as parameter.
+
+## Custom links in scaffold partials
+The most scaffold partials like e.g. __shared/show__ takes parameters to define custom links to other scaffold actions.
+If you do not pass those parameters, they are resolved to the default rest actions.
+
+* :index_url - url or proc
+* :edit_url - url or proc
+* :show_url - url or proc
+* :destroy_url - url or proc
+* :post_url - url or proc - you can also define :post_method in combination with this
+
+If any button or link on the partial targets one of the parameters, it will be replaced if you define it.
+If you pass a proc to the parameters, the proc will take the record as first parameter.
 
