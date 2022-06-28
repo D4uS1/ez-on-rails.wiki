@@ -258,3 +258,39 @@ If you do not pass those parameters, they are resolved to the default rest actio
 If any button or link on the partial targets one of the parameters, it will be replaced if you define it.
 If you pass a proc to the parameters, the proc will take the record as first parameter.
 
+## Show back link
+Some partials support rendering a link button to redirect to the last visited page.
+Just pass __:print_back__ and the button will be rendered.
+If you pass just the value _true_, the default label will be rendered.
+If you pass an hash with the key __label__, the label will be printed on the back button.
+
+## Change link labels
+In some partials that render link buttons, like the most scaffold targets like e.g. __shared/show__, you are able to change the label of the buttons. Just pass hashes having the __label__ key instead of booleans to the print parameters of the proper targets.
+
+```
+= render partial: 'shared/index', 
+         locals: {
+           render_info:  render_info_article,
+           resources: @resource_objs,
+           print_show: { label: 'Wow, look at this' },
+           print_edit: { label: 'Naaah, need to correct first' },
+           print_destroy: { label: 'Puh, remove that nasty stuff' },
+           print_new: { label: 'Create a fancy new one' }
+         } 
+```
+
+There is one special case for the __shared/model_form__ partial. You can pass the options __save_label__ and __hide_save_icon__ for the submit button here. If hide_save_icon is set to true, the icon located before the save text will not be rendered.
+
+```
+= render partial: 'shared/model_form', 
+         locals: {
+           render_info: render_info_article,
+           print_index: true,
+           save_label: 'Ready to save',
+           hide_save_icon: true,
+           obj: @resource_obj
+         }
+```
+
+
+
