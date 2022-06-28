@@ -40,6 +40,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Active Storage Endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints)
 * [I18n](https://github.com/D4uS1/ez-on-rails/wiki/I18n)
 * [Taggable Associations](https://github.com/D4uS1/ez-on-rails/wiki/Taggable-Associations)
+* [Configuring CORS](https://github.com/D4uS1/ez-on-rails/wiki/Configuring-CORS)
 
 ## Tipps and tricks
 * [Nested Breadcrumb Structure](https://github.com/D4uS1/ez-on-rails/wiki/Nested-Bradcrumb-Structure)
