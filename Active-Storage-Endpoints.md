@@ -17,3 +17,41 @@ Those are the new available endpoints for uploading and destroying active storag
 * DELETE ez_on_rails/active_storage/blobs/:signed_id - Can be used by the rails views to delete files. Used by the Dropzone that is rendered if you use the ez-on-rails forms
 
 The access is restricted using the [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System). Hence you just need to create the corresponding group accesses. The ezapp generator creates entries to restrict the access to members that must be signed in to your application. You are free to change those entry in the __db/seeds.rb__ file.
+
+## Example Javascript Call 
+If you use the [active storage direct upload package](https://www.npmjs.com/package/@rails/activestorage) you can use the new endpoints to authenticate against using the following example:
+ 
+```
+  let upload = new ActiveStorage.DirectUpload(acceptedFile, toFullBackendUrl('api/active_storage/blobs'), {
+        directUploadWillCreateBlobWithXHR: (request: XMLHttpRequest) => {
+            const httpHeader:any = {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'api-version': ...,
+                'uid': ...,
+                'client': ...,
+                'token-type': ...,
+                'access-token': ...
+            };
+    
+            Object.keys(httpHeader).forEach((key) => {
+                request.setRequestHeader(key, httpHeader[key])
+            })
+    
+            request.upload.addEventListener("progress", onDirectUploadProgress);
+        }
+    });
+    
+    upload.create((error, blob) => {
+        // if some error occurs, just print it to the console and do nothing else
+        if (error) {
+            console.log("Image Error:", error);
+            setUploadsInProgress(uploadsInProgress - 1)
+        }
+        else {
+        ...
+        }
+    })
+```
+
+Don't forget to replace the api version and credentials here.
