@@ -113,9 +113,18 @@ EzOnRails::UserGroupAssignment.create(user: user, group: group, resource: articl
 
 With this system you are able to define roles for resources. 
 
+Note that if you change the __resource_group__ flag in the group or the __resource_groups__ flag in the ownership info, the assginments to resources are not removed. If you want to do so, you need to do it yourself. This is for security purposes, because if someone changes one of the flag accidently, you can revert this change and the assignments are available again.
+
 Note: If ou define an ownership info record to use resource groups, all accesses to the resource are denied until you define the groups and its assignments
 
 Also Note: If you define a resource that uses those resource group to be user owned like described in the following section, the user owning system will be evaluated first. Hence if the user has access to the resource eg. because no owner is defined and resources without owner are mentioned as public, he will get access to manage the resource without restriction. In this case setting the flags in the resource groups will have no effect. Hence we recommend either not to define both on resources, or if you do so, you need to get sure that you always define an owner. Normally ez-on-rails does this automaticly for the default actions, but you need to take care about this if you write your own actions.
+
+Normally the necessray associations to check the users ability on resources are created during the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff). However if you created the resource manually and want to use the system, you need to add the following lines to the model:
+```
+  # associations for the resource_groups access system
+  has_many :user_group_assignments, as: :resource, class_name: 'EzOnRails::UserGroupAssignment'
+  has_many :groups, through: :user_group_assignments, class_name: 'EzOnRails::Group'
+```
 
 ## Ownerships
 It is pssible to define models as "user owned resources". If this is the case, only the user who created a record of this model can view, edit or destroy the record. Ez-on-rails manages the owner assignment automaticly. The only thing you need to do is to define that a model is an "Ownership Model". The model needs to have the "owner" field, that needs to be a belongs_to association to the user. If you created the model using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff), the model will automaticly have the owner field appended.
