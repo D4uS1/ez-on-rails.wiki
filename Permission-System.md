@@ -13,6 +13,8 @@ In the [resource groups section](## Resource groups) you can read about the poss
 
 In the [ownerships section](## Ownerships) you can read about the possibility to define the user owned resource and how to share them.
 
+In the [checking for access section](## Checking for access) you can read how you can check the access to pages and resources with the system. Howver this should be only necessary if you implement some custom action. The resource controllers of ez-on-rails take care about this automaticly.
+
 ## Groups and group assignments
 You can create as many groups as you want. Every group can be connected to a permission that restricts the access to some page or resource.
 Every user can have multiple groups assigned.
@@ -234,3 +236,30 @@ end
 
 Now you can edit the sharings in the [administration backend[(https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
 
+## Checking for access
+To check the access to an action, you can use the __access_to_action?(namespace, controlller, action)__ helper.
+This helper is defined in the module __EzOnRails::UserAccessHelper__ and returns whether the user has access to the specifeid combination of namespace, controller and action.
+
+If you want to check the access and automaticly redirect to an access denied action if the check fails, you can use the __check_access_to_action(namespace, controlller, action)__ method.
+
+However every action should normally make those checks out of the box. Normally you dont need to make use of this.
+
+Generally you can check if a user is in a group with the method in_group?(group_name, resource = nil)__ defined on the user.
+If you do not pass a resource here, the method will consider to check against static groups without resource assignmets.
+If you pass __:any__ as resource, the method will return true if the user is assigned to any or no resource and the group.
+Hence you can use the method to check whether the user eg. is author of "any" article.
+
+If you use the resource groups or ownerships you can also make use of the default (cancancan)[https://github.com/CanCanCommunity/cancancan] methods to check the access. For resultsets you can eg. use:
+
+```
+result = Article.accessible_by(current_ability, :show)
+```
+
+For single records you can eg. use:
+
+```
+article = Article.first
+can? :show, article
+```
+
+However you need this only in custom actions. Ez-on-rails filters accessible records automaticly for all default actions in its resource controllers.
