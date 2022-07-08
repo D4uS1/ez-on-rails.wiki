@@ -3,11 +3,13 @@ Ez-on-rails provides a permission system to restrict the access to pages and res
 This permission system is group based and configurable in the user management of the [administration area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
 We recommend to save the basic restrictions to the seeds file. Some ez-on-rails generators like [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) or [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generate default entries to restrict the access. This generators also provide specs to test the restrictions.
 
-There are two types of restrictions we have to distinguish. The restriction to pages the user can call and the restriction to resources the user can own. Ez-on-rails does not only provide you with the ability to restrict the acces to actions, controllers and namespaces, it also provides the ability to define resources as "user owned resources". Those ownerships are restricted to the user who created the resource, but can also be shared to other users or groups.
+There are three types of restrictions we have to distinguish. The restriction to pages the user can call, the restriction to resources the user can own and the restriction of resources the user can be assigned through groups. Ez-on-rails does not only provide you with the ability to restrict the acces to actions, controllers and namespaces, it also provides the ability to define groups that can be assigned to users and resources or to define resources as "user owned resources". Those ownerships are restricted to the user who created the resource, but can also be shared to other users or groups.
 
 In the following section you can read some details about the groups. This is recommended because there are some special groups you should know about. 
 
 In the [page restrictions section](## Page restrictions) you can read how you can restrict the access to actions, controllers or namespaces.
+
+In the [resource groups section](## Resource groups) you can read about the possibility to assign groups to users and resources, to define some roles on that resources like "manager of ..." or something else.
 
 In the [ownerships section](## Ownerships) you can read about the possibility to define the user owned resource and how to share them.
 
@@ -69,13 +71,58 @@ user = User.find(1337)
 user.groups << group
 ```
 
-## Ownerships
-It is pssible to define models as "user owned resources". If this is the case, only the user who created a record of this model can view, edit or destroy the record. Ez-on-rails manages the owner assignment automaticly. The only thing you need to do is to define that a model is an "Ownership Model". The model needs to have the "owner" field, that needs to be a belongs_to association to the user. If you created the model using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff), the model will automaticly have the owner field appended.
+## Resource groups
+Groups can be assigned to users and resources to make it possible to define "roles" on resources. You can define something like "manager of resource can write the resource".
 
-If the resource has the owner field, the only thing you need to do is to create an __EzOnRails::OwnershipInfo__ record that defines the model as ownership. We recommend to do this in your application seeds, that usually are located in the __db/seeds.rb__ file.
+If you want to use thise, you must create an __EzOnRails::OwnershipInfo__ record and set its __resource_groups__ property to true. If you do so, the ez-on-rails system will now check for the abilities of the user by searching for the groups he is assigned to the resource he wants to access. 
 
 ```
 EzOnRails::OwnershipInfo.find_or_create_by! resource: Article.to_s do |ownership_info|
+  ownership_info.resource_groups = true
+  ownership_info.resource =  Article.to_s
+end
+```
+
+The groups that should be "resource groups" must have the flag __resource_group__ set to true. 
+There are also three flags you can define on the group to provide the user default functionality to read, write or destroy a resource.
+Those flags are __resource_read__, __resource_write__ and __resource_destroy.
+
+```
+EzOnRails::Group.find_or_create_by! name: 'author' do |group|
+  group.name = 'author'
+  group.resource_group = true
+  group.resource_read = true
+  group.resource_write = true
+  group.resource_destroy = false
+end
+```
+
+We recommend to define the ownership infos and groups in the seeds file.
+
+If you now assign a group to a user and an article, he is able to read and write the article, but not to destroy it.
+
+```
+user = User.first
+article = Article.first
+group = EzOnRails::Group.find_by(name: 'author')
+
+EzOnRails::UserGroupAssignment.create(user: user, group: group, resource: article)
+```
+
+With this system you are able to define roles for resources. 
+
+Note: If ou define an ownership info record to use resource groups, all accesses to the resource are denied until you define the groups and its assignments
+
+Also Note: If you define a resource that uses those resource group to be user owned like described in the following section, the user owning system will be evaluated first. Hence if the user has access to the resource eg. because no owner is defined and resources without owner are mentioned as public, he will get access to manage the resource without restriction. In this case setting the flags in the resource groups will have no effect. Hence we recommend either not to define both on resources, or if you do so, you need to get sure that you always define an owner. Normally ez-on-rails does this automaticly for the default actions, but you need to take care about this if you write your own actions.
+
+## Ownerships
+It is pssible to define models as "user owned resources". If this is the case, only the user who created a record of this model can view, edit or destroy the record. Ez-on-rails manages the owner assignment automaticly. The only thing you need to do is to define that a model is an "Ownership Model". The model needs to have the "owner" field, that needs to be a belongs_to association to the user. If you created the model using the [ezscaff generator](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff), the model will automaticly have the owner field appended.
+
+If the resource has the owner field, the only thing you need to do is to create an __EzOnRails::OwnershipInfo__ record and set its __ownerships__ property to true. We recommend to do this in your application seeds, that usually are located in the __db/seeds.rb__ file.
+
+```
+EzOnRails::OwnershipInfo.find_or_create_by! resource: Article.to_s do |ownership_info|
+  ownership_info.ownerships = true
   ownership_info.resource =  Article.to_s
   ownership_info.on_owner_destroy = :resource_destroy
 end
@@ -91,10 +138,13 @@ Now every record that is created will automaticly have the owner assigned to the
 But it is also possible to share the resource to other groups or users.
 The following section will describe how you can enable sharing and how this works.
 
+Note: If a resource that is defined with ownerships has no owner, it is considered to be public. Hence if you have some public action that creates this records, all records created without a signed in user are accessible by everyone. This is a design choice, because you are able to restrict the actions to prevent this. Hence you can choose between those possibilities.
+
 ## Sharing of Ownership resources
 Ownershiped resources can be shared to other groups or users, if the __sharing__ attribute of the ownership definition is set to true:
 ```
 EzOnRails::OwnershipInfo.find_or_create_by! resource: Article.to_s do |ownership_info|
+  ownership_info.ownerships = true
   ownership_info.resource =  Article.to_s
   ownership_info.sharable = true
   ownership_info.on_owner_destroy = :resource_destroy
