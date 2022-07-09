@@ -271,4 +271,12 @@ article = Article.first
 can? :show, article
 ```
 
+If you want to make use of the access helper ez-on-rails provides, you can also check the permission using following methods:
+```
+access_to_show_resource? article
+access_to_edit_resource? article
+access_to_destroy_resource? article
+access_to_manage_resource? article
+```
+
 However you need this only in custom actions. Ez-on-rails filters accessible records automaticly for all default actions in its resource controllers.
