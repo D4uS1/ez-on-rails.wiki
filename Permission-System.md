@@ -253,10 +253,24 @@ If you want to check the access and automaticly redirect to an access denied act
 
 However every action should normally make those checks out of the box. Normally you dont need to make use of this.
 
-Generally you can check if a user is in a group with the method in_group?(group_name, resource = nil)__ defined on the user.
+Generally you can check if a user is in a group with the method __in_group?(group_name, resource = nil)__ defined on the user.
 If you do not pass a resource here, the method will consider to check against static groups without resource assignmets.
 If you pass __:any__ as resource, the method will return true if the user is assigned to any or no resource and the group.
 Hence you can use the method to check whether the user eg. is author of "any" article.
+
+```
+article = Article.first
+
+if current_user.in_group? 'Author', article
+ ...
+end
+```
+
+You can add the user to groups using its method __add_group(group_name, resource = nil)__.
+```
+article = Article.first
+current_user.add_group 'Author', article
+```
 
 If you use the resource groups or ownerships you can also make use of the default (cancancan)[https://github.com/CanCanCommunity/cancancan] methods to check the access. For resultsets you can eg. use:
 
