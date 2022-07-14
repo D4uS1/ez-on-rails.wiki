@@ -296,7 +296,7 @@ access_to_manage_resource? article
 However you need this only in custom actions. Ez-on-rails filters accessible records automaticly for all default actions in its resource controllers.
 
 Important Note: Since we use the __load_and_authorize_resource__ method from cancancan to check the access, you need to exclude additional actions of your controller that are not restful. You have to check the permission yourself.
-This is because if you use the ownerships, cancancan does not know if it should allow read, write or destroy access for your new action, because the information is not available. Just exclude it and check the permission on your own.
+This is because if you use the ownerships, cancancan does not know if it should allow read, write or destroy access for your custom action, because the information is not available. Just exclude it and check the permission on your own.
 
 ```
 
