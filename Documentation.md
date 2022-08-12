@@ -19,6 +19,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Navigation](https://github.com/D4uS1/ez-on-rails/wiki/Navigation)
 * [Dashboards](https://github.com/D4uS1/ez-on-rails/wiki/Dashboards)
 * [Layout](https://github.com/D4uS1/ez-on-rails/wiki/layout)
+* [Errors](https://github.com/D4uS1/ez-on-rails/wiki/errors)
 
 ## Generators
 * [ezapp](https://github.com/D4uS1/ez-on-rails/wiki/ezapp) - Install ez-on-rails on a fresh rails system
