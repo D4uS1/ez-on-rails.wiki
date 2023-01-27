@@ -16,9 +16,6 @@ Tipp: We suggest to work in Docker using compose. The necessary configuration fi
   * .rspec.gitlab-ci
   * .rubocop.yml
   * config/database.gitlab-ci.yml'
-  * spec/support/capybara_config.rb
-  * spec/support/capybara_config.rb.example
-  * spec/support/capybara_config.rb.gitlab-ci
   * config/database.example.yml
   * config/database.yml
   * .gitlab-ci.yml
@@ -39,8 +36,6 @@ Just replace the __My-Application-Name__ occurences with the name of your applic
 ```
 FROM ruby:3.0.2
 RUN apt-get update -qq && apt-get install -y build-essential
-RUN curl -sL https://deb.nodesource.com/setup_14.x | bash - && apt-get install -y nodejs
-RUN npm install --global yarn
 RUN apt-get install -y vim
 RUN mkdir /My-Application-Name
 WORKDIR /My-Application-Name
@@ -67,12 +62,6 @@ services:
       - .:/My-Application-Name
     ports:
       - "3000:3000"
-    environment:
-      - SELENIUM_URL=http://chrome:4444/wd/hub
     depends_on:
       - db
-  chrome:
-    image: selenium/standalone-chrome:latest
-    volumes:
-      - /dev/shm:/dev/shm
 ```
