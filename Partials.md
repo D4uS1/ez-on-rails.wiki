@@ -97,10 +97,7 @@ render partial: 'ez_on_rails/shared/enhanced_table',
                target: approve_articles_path,
                method: 'post',
                confirm: {
-                 title: 'Please confirm',
-                 message: 'Do you really want to approve the selected artiles?',
-                 label_yes: 'Yes, they are great',
-                 label_no: 'Nononononono, it was just a missclick'
+                 message: 'Do you really want to approve the selected artiles?'
                }
              },
              ...
