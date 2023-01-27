@@ -62,10 +62,7 @@ The partial expects the following parameters:
     * __:method__ - the method used for the url
     * __:onclick__ - can be used instead of the url, to perform a javascript action on button click. The function must get one parameter holding the selected items. It must be placed in the document ($). The selected items parameter holds an array of json objects, where each json object describes one selection. The json object holds the "id" and "data" attributes, where "id" is the previously defined id of the selected row and "data" is the json object of data that was defined in the data attributes of the row.
     * __:confirm__ - can be a boolean, string or hash to enable a confirmation the user has to accept before the action is performed. The boolean enables the default confirm message. If you pass a string, the message will be replaced. If you pass a hash, it must have the following attributes.
-      * __:title__ - the title of the onfirmation box
       * __:message__ - the message shown in the confirmation box
-      * __:label_yes__ - the label of the button to confirm the action
-      * __:label_no__ - the label of the button to cancel the action
 
 If you want to use the enhanced_table using a scaffold, you can make use of the enhanced table helpers, that are described in [this section]( ### Enhanced table helpers). 
 
