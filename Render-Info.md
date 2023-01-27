@@ -258,7 +258,7 @@ This can be :check_boxes, :radio_buttons, :select oder :combobox.
 If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
 
 ## Active storage attachments
-Active storage attachments should be rendered using a dropzone to upload fields as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
+Active storage attachments should be rendered as upload field as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
 
 But you are able to pass some additional information to restrict the uploaded content.
 Therefore you can pass a data hash, having the values max_size, accept and max_files.
