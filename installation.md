@@ -4,7 +4,7 @@ This gem was not yet tested on already existing systems.
 ## 1. Insert the gem to the Gemfile
 ```
 gem 'ez_on_rails',
-    '>=0.7.3',
+    '>=0.8.0',
     git: 'https://github.com/D4uS1/ez-on-rails',
     glob: 'EzOnRails/ez_on_rails.gemspec',
     branch: 'main'
