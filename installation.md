@@ -18,7 +18,7 @@ We will try to get rid of this in the future.
 Note, if you target the _main_ branch like in the example, you will be may have trouble on updates.
 If you want to stay safe and get a fix version that is not anymore changed, you can target a version branch.
 If the gem version changes and is expected to be finished, a new version branch will be created and will not be changed anymore.
-The version branches start with "v" followed by the gems version number, e.g. "v0.7.3".
+The version branches start with "v" followed by the gems version number, e.g. "v0.8.0".
 
 ## 2. run bundle install...
 ...and get some coffee... especially if you are at the point where sassc installs...
