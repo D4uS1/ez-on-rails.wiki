@@ -1,15 +1,9 @@
 # ez-on-rails
-If you don't want to read many pages of documentation, you can just check out our [quickstart](https://github.com/D4uS1/ez-on-rails/wiki/Quickstart) tutorial.
-
-However, we strongly recommend to read the pages in the following basic concepts category to understand whats going on under the hood.
+It strongly recommend to read the pages in the following basic concepts category to understand whats going on under the hood.
 
 Note that it is strongly recommended to use ez-on-rails only on a fresh system setup. It is designed to be a layer above rails to make many things easier but to have always the ability to get back to the rails basics, hence you have no restrictions by using ez-on-rails.
 
 # Table of contents
-## Get started
-* [Installation](https://github.com/D4uS1/ez-on-rails/wiki/Installation)
-* [Quickstart](https://github.com/D4uS1/ez-on-rails/wiki/Quickstart)
-
 ## Basic concepts
 * [Permission System](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System)
 * [Administration Area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area)
