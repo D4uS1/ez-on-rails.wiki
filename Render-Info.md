@@ -86,8 +86,8 @@ end
 
 By the way, if you generated the resource via the ezscaff generator, I18n localization files were also generated, hence you can use the translations of the attributes label like in the first example of this section.
 
-
-## Search labels
+## Customize search
+### Search labels
 Like the default labels, you can define labels for the search form on the index page of the resource.
 ez-on-rails distinguishes this because in some cases you may change the search operator from contains to somer other search method, hence the label may be misleading.
 
@@ -109,6 +109,45 @@ def render_info_article
   }
 end
 ```
+
+### Search method
+EzOnRails uses [ransack](https://github.com/activerecord-hackery/ransack) to build the search form.
+Ransack enables us to pass a combination of field names and search methods to search fields. For instance, by passing "name_cont" to a search field, the field will cause a search for "name contains" after submitting the form.
+This search method can be overwritten by the render info, by passing it:
+
+```
+def render_info_article
+  {
+    title: {
+      search_label: 'Title',
+      search_method: 'eq'
+    }
+    ...
+  }
+end
+```
+
+In this example, the title will be search with the "equals" instead of the"contains" method.
+You do not need to specify the search_method, because the default is set to "cont". 
+But there is one special case for associations. If you have an association and use the "label_method" id for this association, the default search method will be set to "eq".
+
+### Association search attributes
+If you have an association and want to customize the field(s) the association should be searched with, you can define them by using "association_search_attributes". This should be an array of field keys of the association. Those will be combined with "or" and the search method like described in the section before.
+If you do not define the association_search_attributes, the label_method will be used. If you also did not define a label_method, the id will be used as default.
+
+```
+def render_info_article
+  {
+    tags: {
+      search_label: 'Title',
+      association_search_attributes: [:name, :color]
+    }
+    ...
+  }
+end
+```
+
+This will now create a search field for tags targeting there name or color value.
 
 ## Hide attributes
 Attributes can be hidden in any view. Just pass an array with the views names where you dont want the attribute to be shown. 
