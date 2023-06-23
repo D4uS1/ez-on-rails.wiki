@@ -235,6 +235,7 @@ def render_info_article
     tags: {
       label: Article.human_attribute_name(:tags),
       label_method: :name,
+      association_show_label: { |obj| "#{obj.name}" },
       separator: ',',
       url_for: proc { |obj| "#{url_for(obj)}/details" },
       render_as: :check_boxes
@@ -244,6 +245,8 @@ def render_info_article
 end
 ```
 The most needed basic option here is the __label_nethod__. This defines the attribute name of the associated model that is used to show the current relation. For instance this could be the username, hence you don't have to select an associated user using its id.
+
+__association_show_label__ is optional and makes it possible to overwrite the label of the relation object(s) in show and index actions. If this is a block, the result of the block will be used as label. If this is a string, the string will be used directly.
 
 __separator__ is used to define how has_many relations are seperated in the views in the index und show actions. This works also for active storage attachments.
 
