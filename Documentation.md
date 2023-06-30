@@ -38,6 +38,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Configuring CORS](https://github.com/D4uS1/ez-on-rails/wiki/Configuring-CORS)
 
 ## Tipps and tricks
+* [Polymorphic associations](https://github.com/D4uS1/ez-on-rails/wiki/Polymorphic-associations)
 * [Nested Breadcrumb Structure](https://github.com/D4uS1/ez-on-rails/wiki/Nested-Bradcrumb-Structure)
 * [Change scaffold redirects](https://github.com/D4uS1/ez-on-rails/wiki/Change-scaffold-redirects)
 * [Use features in custom controllers](https://github.com/D4uS1/ez-on-rails/wiki/Use-features-in-custom-controllers)
