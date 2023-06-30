@@ -213,7 +213,8 @@ def render_info_article
       association_show_label: { |obj| "#{obj.name}" },
       separator: ',',
       url_for: proc { |obj| "#{url_for(obj)}/details" },
-      render_as: :check_boxes
+      render_as: :check_boxes,
+      data: Tag.all.to_a
     },
     ...
   }
@@ -234,6 +235,8 @@ __url_for__ overwrites the hyperlink targets to the records show pages. This can
 __render\_as\__ gives the ability to change the render behavior for edit views. 
 This can be :check_boxes, :radio_buttons, :select oder :combobox. 
 If no value is provided the field will be shown as :combobox, which is a select2 field being a combination of search field and dropdown.
+
+__data__ gives the ability to define the collection of objects that should be selectable. This can be an array of records or an active record collection. This is useful for eg. polymorphic associations. Since it is not possible to calculate the class of records in polymorphic associations, it is not possible to identify the collection automatically. In this case you need to add the collection on your own by setting the data attribute.
 
 ## Active storage attachments
 Active storage attachments should be rendered as upload field as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
