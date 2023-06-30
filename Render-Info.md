@@ -238,6 +238,37 @@ If no value is provided the field will be shown as :combobox, which is a select2
 
 __data__ gives the ability to define the collection of objects that should be selectable. This can be an array of records or an active record collection. 
 
+## Polymorphic associations
+Polymorphic associations can not be handled like default associations, because ez-on-rails needs the records classes to build the fields automatically. But ez-on-rails provides a field type __polymorphic_association__ that enables us to use them.
+
+```
+...
+def render_info_payment
+  {
+    target: {
+      type: :polymorphic_association
+      label: Payment.human_attribute_name(:target),
+      data: {
+        organizations: Organization.all,
+        customers: Customer.all
+      }
+    },
+    ...
+  }
+end
+...
+```
+
+You can use the most attributes like in the association field type. Hence you can use __label_nethod__, __association_show_label__, __separator__, __max_count__, __hide\_link\_to__ and __url_for__. Have a look at the previous section for this attributes.
+
+But there are some differences. First of all, you can not use the __render\_as\__ option here.
+
+The __data__ attributes differs from the default association, because it is mandatory and is now expected to be a key value pair. The keys must be the pluralized, underscored names of the used polymorphic record classes. The values are the collections of the objects the user should be able to select in edit and create views.
+
+Note that this type only works for belongs_to relations for now. 
+
+Also Note that this can already have some special cases that must be handled using some tweaks. If you get any error or have a problem, have a look at [this article](https://github.com/D4uS1/ez-on-rails/wiki/Polymorphic-associations) with some helpful tweaks and tipps.
+
 ## Active storage attachments
 Active storage attachments should be rendered as upload field as default. Regardless if you use _has_one_attached_ or _has_many_attached_, both should work out of the box.
 
