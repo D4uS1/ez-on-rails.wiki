@@ -390,7 +390,7 @@ end
 This will now create a search field for tags targeting there name or color value.
 Note that this currently only works for has_many associations, until [https://github.com/activerecord-hackery/ransack/issues/1428](https://github.com/activerecord-hackery/ransack/issues/1428) is fixed.
 
-## Attribut types
+## Attribute types
 Normally the type of each attribute in the render_info will be automaticly identified to render the correct field.
 
 In some cases this may not work, esepcially if the attribute you defined is not related to the model but is some additional content.
