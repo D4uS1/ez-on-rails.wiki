@@ -54,12 +54,12 @@ Additionally you can type the following argument:
 ### 8. Generate javascript
 * Creates a stimulus controller to the javascript/controllers folder for the scaffold. This can be used to include custom javascript code.
 
-### 8. Generate specs and factory
+### 9. Generate specs and factory
 * A model spec is generated to test that your model will be created having valid attributes
 * A request spec is generated that tests the access restrictions to the management views and tests various tasks like e.g. creating and updating your resource
 * A [factory](https://github.com/thoughtbot/factory_bot_rails) is generated to be able to write ez tests 
 
-### 9. Remove test directory
+### 10. Remove test directory
 * Since ez-on-rails uses [rspec](https://github.com/rspec/rspec-rails) and is expected to be only used on fresh installations, the test directory for the standard rails minitests will be removed
 
 
