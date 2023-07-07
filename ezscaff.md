@@ -51,6 +51,9 @@ Additionally you can type the following argument:
 ### 7. Add permissions to seeds
 * The permission to permit the access to the administration views for your new resource are written to the __db/seeds.rb__ file
 
+### 8. Generate javascript
+* Creates a stimulus controller to the javascript/controllers folder for the scaffold. This can be used to include custom javascript code.
+
 ### 8. Generate specs and factory
 * A model spec is generated to test that your model will be created having valid attributes
 * A request spec is generated that tests the access restrictions to the management views and tests various tasks like e.g. creating and updating your resource
