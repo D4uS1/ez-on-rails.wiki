@@ -675,6 +675,22 @@ def render_info_article
 end
 ```
 
+Tip: This can also be used to add some content to your pages that is not related to your model. Just add the __type: :custom__ and define the render blocks, and the content will be shown.
+
+```
+def render_info_article
+  {
+    custom_content: {
+      type: :custom,
+      render_blocks: {
+        model_form: proc { |obj| tag.span 'Some content here' }
+      }
+    },
+    ...
+  }
+end
+```
+
 # Custom renderer
 If you eject the helpers using the [ezhelpers generator](https://github.com/D4uS1/ez-on-rails/wiki/ezhelpers) you can see that all files having the rendering methods are located in the folder __helper/ez_on_rails/ez_scaff/__.
 
