@@ -231,13 +231,17 @@ The methods here do not take the form object itself as data argument. The data a
 
 As you can see in the example above, you can change the default search method used for the field. Normally the default method is __cont__, meaining __contains__. You can use any type that is available via [ransack](https://github.com/activerecord-hackery/ransack).
 
-
 ## Append content to model_form and form partials
 The partials __shared/_form__ and __shared/model_form__ take an optional parameter __:behind_submit__. This parameter enables you to append content behind the formular without the need to copy the partials content.
 
 The parameter can either be a Proc or some other renderable value.
 
 If you pass a proc, the form builder will be given as parameter.
+
+## Add javascript to model_form
+The partial __shared/_model_form__ takes an optional parameter __:stimulus_controller__. If you set this, the controller will be registered and added to the form tag in the view.
+
+If you do not provide the parameter, ez-on-rails will set a default stimulus controller. This is expected to be inside the javascript controllers folder. The controller must have the pluralized underscore name of the model class. If it is namespaced, you must put the controller in sub folders named like your namespaces.
 
 ## Custom links in scaffold partials
 The most scaffold partials like e.g. __shared/show__ takes parameters to define custom links to other scaffold actions.
