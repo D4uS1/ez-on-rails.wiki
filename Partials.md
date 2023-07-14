@@ -239,7 +239,7 @@ The parameter can either be a Proc or some other renderable value.
 If you pass a proc, the form builder will be given as parameter.
 
 ## Add javascript to model_form
-The partial __shared/_model_form__ automatically registers a stimulus controller. That controller is expected to be within the __app/javascript__ folder. Note that from here, the path to the stimulus controller must be the same like your normal ruby controller, including the subfolders for namespaces. The file must also be the same name like your controller in ruby.
+The partial __shared/_model_form__ automatically registers a stimulus controller. That controller is expected to be within the __app/javascript/controllers__ folder. Note that from here, the path to the stimulus controller must be the same like your normal ruby controller, including the subfolders for namespaces. The file must also be the same name like your controller in ruby.
 
 Inside the controller, you can define onChange methods for each attribute. The model_form partial will automatically register onChange listeners to all fields you defined in the [render info](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info). 
 
