@@ -11,7 +11,7 @@ rails generate ez_on_rails:ezscaff Article title:string content:string released:
 
 After you did this, you will get a helper file including the render info method that is used by the ez-on-rails partials and controllers to do their work. Consider reading the [render info basics](https://github.com/D4uS1/ez-on-rails/wiki/Render-Info) to get the info what you can configure here out of the box. You should also read the [permission concept](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System) to see what you have to do to restrict the access to your scaffold like you want.
 
-Also note that this generator creates a javascript stimulus controller in your __app/javascript/controllers__ directory. This controller contains onChange listeners for each defined attribute of your scaffold. You can use them to implement custom javascript code.
+Also note that this generator creates a javascript stimulus controller in your __app/javascript/controllers__ directory. This controller contains onChange listeners and field targets for each defined attribute of your scaffold. You can use them to implement custom javascript code.
 
 If anything you need is not provided, feel free to open an issue or contact us and maybe if your idea is good, we will try to add it. You can also just create a pull request.
 
