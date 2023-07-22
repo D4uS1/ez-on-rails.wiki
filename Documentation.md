@@ -44,6 +44,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Use features in custom controllers](https://github.com/D4uS1/ez-on-rails/wiki/Use-features-in-custom-controllers)
 * [Overwrite default whitelisted parameters](https://github.com/D4uS1/ez-on-rails/wiki/Overwrite-default-whitelisted-parameters)
 * [Overwrite default list orders](https://github.com/D4uS1/ez-on-rails/wiki/Overwrite-default-list-orders)
+* [Reject invalid request types](https://github.com/D4uS1/ez-on-rails/wiki/Reject-invalid-request-types)
 
 ## Hints and Remarks
 * [CSRF and Ajax Requests](https://github.com/D4uS1/ez-on-rails/wiki/CSRF-and-Ajax-Requests)
