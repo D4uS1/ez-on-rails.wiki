@@ -44,10 +44,9 @@ For example, the index views that are generated using the [ezscaff](https://gith
 
 The partial expects the following parameters:
 * __:table_id__ - a string that is used to identify the table. This is optional, but if you want to use many ehanced tables on one page, you need to specify it.
-* __:table\_header__ - a hash that defines the header, having the following attributes
-  * __:cols__ - an array of hashes defining the header columns. Each have has the following attributes
-    * __:content__ - the column title string
-    * __:col_class__ - an optional string of additional css classes that are passed to the th element of the column
+* __:table\_header__ - an array of hashes defining the header columns. Each have has the following attributes
+  * __:content__ - the column title string
+  * __:col_class__ - an optional string of additional css classes that are passed to the th element of the column
 * __:table\_rows__ - an array of hashes to describe the content rows, every hash has the following attributes
   * __:id__ - the id of the row, needed if your table is selectable. The actions make use of this id to identify the row.
   * __:cols__ - an array of hashes having the columns contents. The hases have the following attributes:
@@ -70,12 +69,10 @@ Lets have a look at an example:
 ```
 render partial: 'ez_on_rails/shared/enhanced_table', 
        locals: {
-         table_header: {
-           cols: [
-             { content: 'Title', col_class: 'title-header' },
-             { content: 'Created at' }
-           ]
-         }, 
+         table_header: [
+           { content: 'Title', col_class: 'title-header' },
+           { content: 'Created at' }
+         ], 
          table_rows: [
            {
              id: Article.first.id,
