@@ -43,6 +43,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [Change scaffold redirects](https://github.com/D4uS1/ez-on-rails/wiki/Change-scaffold-redirects)
 * [Use features in custom controllers](https://github.com/D4uS1/ez-on-rails/wiki/Use-features-in-custom-controllers)
 * [Overwrite default whitelisted parameters](https://github.com/D4uS1/ez-on-rails/wiki/Overwrite-default-whitelisted-parameters)
+* [Overwrite default whitelisted search parameters](https://github.com/D4uS1/ez-on-rails/wiki/Overwrite-default-whitelisted-search-parameters)
 * [Overwrite default list orders](https://github.com/D4uS1/ez-on-rails/wiki/Overwrite-default-list-orders)
 * [Reject invalid request types](https://github.com/D4uS1/ez-on-rails/wiki/Reject-invalid-request-types)
 
