@@ -49,7 +49,7 @@ If you define a record having one of this restriction, the access to a user requ
 Note, if your action does not belong to any restriction, the action is public. If the action is public, everyone can access, even if he is not signed in.
 
 The following diagram describes how the access to the page will be checked:
-![](https://github.com/D4uS1/ez-on-rails/blob/main/EzOnRails/wiki-resources/images/permission-system.png?raw=true)
+![](https://github.com/D4uS1/ez-on-rails/blob/main/wiki-resources/images/permission-system.png?raw=true)
 
 If the user requests a page, the system checks whether some restriction to the action exists. If there exists an action restriction, the access to the action will be checked. This is done by looking up the users groups. If the user is in the same group like the _EzOnRails::GroupAccess_ record that describes the restriction, the access will be granted. If he has no access, meaning he does not have the group assigned, the access will be denied.
 
