@@ -535,7 +535,7 @@ end
 
 Thats it. Your nested form should now work.
 
-Note: If you need a nested form for a single object instead of a list of objects (has_one / belongs_to relation instead of has_many), you need to pass __multiple: false__ to the data hash. This is because otherwise the default parameter permit would fail.
+Note: If you need a nested form for a single object instead of a list of objects (has_one / belongs_to relation instead of has_many), you need to pass __multiple: false__ to the data hash. This is because otherwise the default parameter permit would fail, since rails params.expect method distinguishes between params for arrays and params for nested objects.
 
 
 ```
