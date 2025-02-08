@@ -535,6 +535,25 @@ end
 
 Thats it. Your nested form should now work.
 
+Note: If you need a nested form for a single object instead of a list of object (has_one / belongs_to relation instead of has_many), you need to pass __multiple: false__ to the data hash. This is because otherwise the default parameter permit would fail.
+
+
+```
+def render_info_article
+  {
+    tag: {
+      label: Article.human_attribute_name(:tags),
+      type: :nested_form,
+      data: {
+         multiple: false,
+         render_info: render_info_tag
+      }
+    },
+    ...
+  }
+end
+```
+
 ### Additional nested forms options
 If you want to customize the nested_forms partial you just need to pass the partial name to the data hash of the parents nested form attribute. This is optional, because ez-on-rails uses some own partial to render nested_forms that should have the same render behavior like the default model_form partials.
 
