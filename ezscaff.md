@@ -25,7 +25,7 @@ Additionally you can type the following argument:
   * If this option is set to true the render info method located in the helper will be extended by the necessary attributes to manage the shared access in the administration views
   * The argument is optional and considered to be false as default
 
-## Hint for Namespaces
+## Note for Namespaced association attributes
 The ezscaff generator expects attributes holding belongs_to relations to namespaced models to be named without the namespace.
 For instance, if you have a model __Namespaced::ModelTwo__ holding a belongs_to relation to __Namespaced::ModelOne__, the ezscaff generator expects the attribute to be executed just as __model_one:belongs_to__. If you want to have the namespace in the attribute name, you have to manually change it in the migration, helper, factory and spec files.
 
