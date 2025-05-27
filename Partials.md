@@ -49,11 +49,11 @@ The partial expects the following parameters:
   * __:col_class__ - an optional string of additional css classes that are passed to the th element of the column
 * __:table\_rows__ - an array of hashes to describe the content rows, every hash has the following attributes
   * __:id__ - the id of the row, needed if your table is selectable. The actions make use of this id to identify the row.
-  * __:cols__ - an array of hashes having the columns contents. The hases have the following attributes:
+  * __:cols__ - an array of hashes having the columns contents. The hashes have the following attributes:
     * __:content__ - The content of the cell as string
     * __:col_class__ - an optional string of additional css classes that are passed to the td element of the cell
   * __:data__ - a hash of key value pairs holding data that is passed to the actions.
-* __:selectable__ - a hash holding info about the possibilities of performable actions to selected items. If this hash is given, the table is mentioned as selectable and the checkboxes will be rendered. The has has the following attributes:
+* __:selectable__ - a hash holding info about the possibilities of performable actions to selected items. If this hash is given, the table is mentioned as selectable and the checkboxes will be rendered. The hash has the following attributes:
   * __:actions__ - an array of hashes holding the info about the actions that can be performed on the selected items. For every given action a button beyond the table will be rendered. Every hash has the following attributes
     * __:label__ - the label of the action button
     * __:type__ - the bootstrap type of the button, only used for styling (eg. primary, secondary, success, ...)
