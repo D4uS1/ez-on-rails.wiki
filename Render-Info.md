@@ -448,15 +448,20 @@ def render_info_article
     category: {
       label: Article.human_attribute_name(:category),
       type: :enum,
-      data: :optional_other_enum_name  
+      data: { 
+        enum_name: :optional_other_enum_name,
+        nullable: true
+      }
     }
     ...
   }
 end
 ```
 
-If the enum you want to provide is not named like the database column of your model, you can pass the alternative name as :data field.
+If the enum you want to provide is not named like the database column of your model, you can pass the alternative name as _:enum_name_ in the _:data_ object.
 This is usually not necessary. 
+
+If you want to make the enum to have null values, hence the user can select nothing, you can pass _nullable: true_ to the _:data_ object.
 
 To translate the enum values correctly, you need to provide the translated values in the I18n locale file of your model.
 The following structure is expected here:
