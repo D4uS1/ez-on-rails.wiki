@@ -196,7 +196,7 @@ You can pass html options that usualy can be used by the rails form helpers by s
 ```
 
 ## Search all field
-If you want a field to be searchable in a "search all" field in a search_form, you can pass the __search_all__ flag to the options.
+If you want a field to be searchable in a "search all" field in a [search_form](https://github.com/D4uS1/ez-on-rails/wiki/Partials), you can pass the __search_all__ flag to the options.
 See [Search all field](https://github.com/D4uS1/ez-on-rails/wiki/Search-all-field) for details.
 
 
