@@ -36,6 +36,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [I18n](https://github.com/D4uS1/ez-on-rails/wiki/I18n)
 * [Taggable Associations](https://github.com/D4uS1/ez-on-rails/wiki/Taggable-Associations)
 * [Configuring CORS](https://github.com/D4uS1/ez-on-rails/wiki/Configuring-CORS)
+* [Search all Field](https://github.com/D4uS1/ez-on-rails/wiki/Search-all-field)
 
 ## Tipps and tricks
 * [Polymorphic associations](https://github.com/D4uS1/ez-on-rails/wiki/Polymorphic-associations)
