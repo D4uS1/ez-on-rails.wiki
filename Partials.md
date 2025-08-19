@@ -226,6 +226,8 @@ The functions that render the search fields are implemented in the __search_form
 
 The methods here do not take the form object itself as data argument. The data argument is a hash having the values __:obj\_class__ und __:form__, where __:obj_class__ is the class of the model to search on and __:form__ is the form builder you can render the field with.
 
+You can render a "search all" field if you pass the __print_search_all_field__ option. Note that you need to also declare the __search_all__ flag for the fields you want to include in the render_info. See [Search all Field](https://github.com/D4uS1/ez-on-rails/wiki/Search-all-field) for details.
+
 As you can see in the example above, you can change the default search method used for the field. Normally the default method is __cont__, meaining __contains__. You can use any type that is available via [ransack](https://github.com/activerecord-hackery/ransack).
 
 ## Append content to model_form and form partials
