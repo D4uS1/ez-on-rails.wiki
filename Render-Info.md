@@ -195,6 +195,23 @@ You can pass html options that usualy can be used by the rails form helpers by s
   end
 ```
 
+## Search all field
+If you want a field to be searchable in a "search all" field in a search_form, you can pass the __search_all__ flag to the options.
+See [Search all field](https://github.com/D4uS1/ez-on-rails/wiki/Search-all-field) for details.
+
+
+```
+  def render_info_article
+    {
+      title: {
+        label: Article.human_attribute_name(:title),
+        search_all: true
+      }
+    }
+  end
+```
+
+
 ## Associations
 ez-on-rails forms and partials are able to render associations on a human readable way.
 This is possible for every type of association, from has_one over belongs_to to has_many and has_many through.
