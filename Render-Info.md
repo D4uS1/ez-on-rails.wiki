@@ -576,6 +576,25 @@ def render_info_article
 end
 ```
 
+### Disable nested forms goto links in show action
+By default there will be rendered links to navigate to the nested objects in the show action of the parent object.
+This link can be disabled by passing __hide_nested_goto: true__ to the field in the __render_info__.
+
+```
+def render_info_article
+  {
+    tag: {
+      label: Article.human_attribute_name(:tags),
+      type: :nested_form,
+      data: {
+         hide_nested_goto: true
+      }
+    },
+    ...
+  }
+end
+```
+
 ### Additional nested forms options
 If you want to customize the nested_forms partial you just need to pass the partial name to the data hash of the parents nested form attribute. This is optional, because ez-on-rails uses some own partial to render nested_forms that should have the same render behavior like the default model_form partials.
 
