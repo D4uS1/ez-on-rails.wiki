@@ -450,7 +450,7 @@ ez-on-rails provides the following special types:
 * :password   - Shows a password field holding dots as characters, also hides the field in the show views
 * :select  - Shows a dropdown dropdown for selection, the :data option is used to define the selectable items (like in the combobox example above)
 * :combobox  - Shows select2 fields (searchable dropdowns) to choose some selection, the :data options is used to define the selectable items (see the example above)
-* :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
+* :nested_form - Shows a nested form. The :data attribute holds the render_info of the nested model and provides additional configuration options. But note, you will need do some additional work to be able to render nested forms. The [nested form section](## Nested forms) shows the details how use them.
 * :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default. The :data field is used to define an alternative enum name here. See (enums section)[## Enums] for details
 * :collection_select - Shows a has_many relation as selectable checkbox list. The :data attributes holds an hash having the selectable :items and a :label_method. See (checkbox lists section)[## Checkbox lists] for details.
 * :duration - Shows a duration select. :data is used to limit the selection here. See (durations section)[## Durations] for details.
