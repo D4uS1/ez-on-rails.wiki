@@ -32,6 +32,7 @@ Note that it is strongly recommended to use ez-on-rails only on a fresh system s
 * [ezwelcome](https://github.com/D4uS1/ez-on-rails/wiki/ezwelcome) - Eject the welcome page to customize it
 
 ## Additional features
+* [Validators](https://github.com/D4uS1/ez-on-rails/wiki/Validators)
 * [Active Storage Endpoints](https://github.com/D4uS1/ez-on-rails/wiki/Active-Storage-Endpoints)
 * [I18n](https://github.com/D4uS1/ez-on-rails/wiki/I18n)
 * [Taggable Associations](https://github.com/D4uS1/ez-on-rails/wiki/Taggable-Associations)
