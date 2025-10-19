@@ -20,7 +20,7 @@ Your endpoints are protected using bearer authentication. You either can use bea
 Note that if you do not pass any authentication method, your actions will be public.
 The permission to restrict the access to your endpoints will be written to the seeds. Hence you have to call __rails db:seed__ after the generation to restrict the access.
 To understand how the permission system works you can have a look at the permission systems [concept page](https://github.com/D4uS1/ez-on-rails/wiki/Permission-System).
-If you pass __--authenticable__ with some value, the endpoints are restricted to members only, meaning that you have to be signed in to access them. Feel free to change those permission in the seeds.
+If you pass __--authenticable__ with some value like bearer or api-key, the endpoints are restricted to members or users having valid api keys only, meaning that you have to be signed in or use a valid api key to access them. Feel free to change those permission in the seeds.
 
 The controllers, views, and specs are located in the api namespace, hence you have to look in the api subfolder to locate them.
 
@@ -47,6 +47,7 @@ Alternatively you can generate the full REST endpoint for a resource by passing:
 In both cases you can restrict the access to your application by passing:
 
 * --authenticable bearer
+  * You can pass api-key instead of bearer to restrict the access to api keys
   * Alternatively you can pass oauth here
 
 ## The following steps are executed by the generator
