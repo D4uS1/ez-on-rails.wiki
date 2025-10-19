@@ -110,7 +110,7 @@ api_key_record = EzOnRails::ApiKey.create(expires_at: 1.month.since, api_key: '1
 ```
 
 This will create a record having the api key '13377331' that expires in 1 month.
-If you pass the http request header __'api-key': '13377331'__ you will have access to the restrictee action-
+If you pass the http request header __'api-key': '13377331'__ you will have access to the restrictee action.
 
 Note that you do not need to pass the api_key value to the creation. The system will generate a secure api_key if you do not pass one.
 It is saved in the records __api_key__ attribute.
