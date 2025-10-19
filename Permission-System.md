@@ -3,7 +3,7 @@ Ez-on-rails provides a permission system to restrict the access to pages and res
 This permission system is group based and configurable in the user management of the [administration area](https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
 We recommend to save the basic restrictions to the seeds file. Some ez-on-rails generators like [ezscaff](https://github.com/D4uS1/ez-on-rails/wiki/ezscaff) or [ezapi](https://github.com/D4uS1/ez-on-rails/wiki/ezapi) generate default entries to restrict the access. This generators also provide specs to test the restrictions.
 
-There are three types of restrictions we have to distinguish. The restriction to pages the user can call, the restriction to resources the user can own and the restriction of resources the user can be assigned through groups. Ez-on-rails does not only provide you with the ability to restrict the acces to actions, controllers and namespaces, it also provides the ability to define groups that can be assigned to users and resources or to define resources as "user owned resources". Those ownerships are restricted to the user who created the resource, but can also be shared to other users or groups.
+There are four types of restrictions we have to distinguish. The restriction to pages the user can call, the restriction to resources the user can own, the restriction of resources the user can be assigned through groups and the restriction of pages protected by api keys. Ez-on-rails does not only provide you with the ability to restrict the acces to actions, controllers and namespaces, it also provides the ability to define groups that can be assigned to users and resources or to define resources as "user owned resources". Those ownerships are restricted to the user who created the resource, but can also be shared to other users or groups.
 
 In the following section you can read some details about the groups. This is recommended because there are some special groups you should know about. 
 
@@ -12,6 +12,8 @@ In the [page restrictions section](## Page restrictions) you can read how you ca
 In the [resource groups section](## Resource groups) you can read about the possibility to assign groups to users and resources, to define some roles on that resources like "manager of ..." or something else.
 
 In the [ownerships section](## Ownerships) you can read about the possibility to define the user owned resource and how to share them.
+
+In the [api keys section](## API Keys) you can read about the possibility to restrict access to namespaces, controllers or actions using api keys.
 
 In the [checking for access section](## Checking for access) you can read how you can check the access to pages and resources with the system. Howver this should be only necessary if you implement some custom action. The resource controllers of ez-on-rails take care about this automaticly.
 
@@ -23,7 +25,7 @@ Groups are defined as __EzOnRails::Group__ active record objects. The only thing
 
 Groups are assigned to users over a has_many through association. The mapping records for this n to m relation are saved using __EzOnRails::UserGroupAssignment__ records. You can access the groups of a user by accessing his __groups__ attribute. This is just a has_many relation targeting the groups. On the other side you can access the users one group has assigned by using its __users__ attribute. This is a has_many relation, too.
 
-There are two types of special groups you need to know about:
+There are four types of special groups you need to know about:
 
 ### The member group
 Every user who is registered in your application is automaticly assigned to the __member__ group. This makes it easy to restrict the access to people who are signed in. If you just want to restrict the public access to some resource, you can make use of the member group.
@@ -39,6 +41,18 @@ The user group is the personal group of the user. Hence, the ez-on-rails permiss
 You can not modify the user group and you can not unassign the user group.
 
 The group is meant to be a user group, if the user is assigned using the __user_id__ attribute of the group record.
+
+### The api_key group
+This group is used to restrict the access to namesapces, controllers or actions by some api key.
+
+You can not modify the api_key grpup.
+
+### The super_admin group
+Administrators that should have access to everything (including the management of the permission system itself) can be assigned to the super_admin group. 
+
+Use this carefully! EzOnRails provides a SuperAdministrator user by default and this should be the only existing Super Admin. But if you need another one for some reason, you can do it, but you should not. I recommend to create a new Administrator group and assign those the users instead.
+
+You can not modify the super_admin group and you can not unassign the super_admin group from the special SuperAdministrator user that should always exists as backup to have an overall admin.
 
 ## Page restrictions
 To restrict the access to pages, you need to create __EzOnRails::GroupAccess__ records. This model holds the attributes __action__, __controller__ and __namespace__ and is assigned to a group using a belongs_to __group__ association.
@@ -72,6 +86,35 @@ EzOnRails::GroupAccess.create group: group, namespace: 'content', controller: 'a
 user = User.find(1337)
 user.groups << group
 ```
+
+### Page restriction using Api Keys
+You can restrict the access to namespaces, controllers and actions the same way like with groups.
+
+You only need to create an EzOnRails::GroupAccess record that targets the special group __api_key__.
+
+The following example shows the restrction for a controller. Like with groups, you can also restrict the access for namespaces and actions. 
+```
+# create the restriction to the controller
+EzOnRails::GroupAccess.create group: EzOnRails::Group.api_key_group, namespace: 'content', controller: 'articles', action: nil
+```
+
+You also can mix this with the default restrictions.
+For instance, you can restrict the access for some action to an api key, while you have restricted the controller to default user groups, vice versa.
+
+At this point the access to the namespace / controller / action is only allowed if a valid api key is passed via the header 'ai-key'.
+
+You can manage the api keys in the Admin backend, but also can create them programatically.
+
+```
+api_key_record = EzOnRails::ApiKey.create(expires_at: 1.month.since, api_key: '13377331')
+```
+
+This will create a record having the api key '13377331' that expires in 1 month.
+If you pass the http request header __'api-key': '13377331'__ you will have access to the restrictee action-
+
+Note that you do not need to pass the api_key value to the creation. The system will generate a secure api_key if you do not pass one.
+It is saved in the records __api_key__ attribute.
+
 
 ## Resource groups
 Groups can be assigned to users and resources to make it possible to define "roles" on resources. You can define something like "manager of resource can write the resource".
@@ -244,6 +287,9 @@ end
 ```
 
 Now you can edit the sharings in the [administration backend[(https://github.com/D4uS1/ez-on-rails/wiki/Administration-Area).
+
+## API Keys
+TODO
 
 ## Checking for access
 To check the access to an action, you can use the __access_to_action?(namespace, controlller, action)__ helper.
