@@ -1,4 +1,4 @@
-# Overwrite or Add default whitelisted parameters
+# Overwrite or add default whitelisted parameters
 Sometimes you need to add whitelisted paramters, hence they can be processed by your controllers default actions.
 This is especially the case if you make use of json fields in your database. In many cases you save object or array data in those fields, hence you need to whitelist the content to make it possible to save this data using the rersource controllers.
 
