@@ -454,7 +454,6 @@ ez-on-rails provides the following special types:
 * :enum - Shows some rails enum as selectable field, where the values are selected from the translation files via default. The :data field is used to define an alternative enum name here. See (enums section)[## Enums] for details
 * :collection_select - Shows a has_many relation as selectable checkbox list. The :data attributes holds an hash having the selectable :items and a :label_method. See (checkbox lists section)[## Checkbox lists] for details.
 * :duration - Shows a duration select. :data is used to limit the selection here. See (durations section)[## Durations] for details.
-* :json - for database json fields.
 
 ## Enums
 Rails enums are safed as integer values hence the method to identify the attributes type will per default only show an integer field.
